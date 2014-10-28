@@ -2,6 +2,7 @@ Welcome to the 7-Patterns-to-Refactor-JavaScript-Applications wiki!
 
 url : http://journal.crushlovely.com/post/88286828068/7-patterns-to-refactor-javascript-applications-value
 
+***
 
 On October 17, 2012, Bryan Helmkamp, founder of Code Climate, wrote a blog post outlining 7 patterns to refactor fat ActiveRecord models in Ruby on Rails. 
 
