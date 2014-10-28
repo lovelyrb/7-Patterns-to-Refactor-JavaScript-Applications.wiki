@@ -10,9 +10,8 @@ Because JavaScript adheres to the “pass-by-reference” principle for all Java
 
 For example:
 `
-{code}
-var foo = new Number( 2 );
-var bar = new Number( 2 );
-foo === bar; // => false
-{code}
+var foo = new Number( 2 );\n
+var bar = new Number( 2 );\n
+foo === bar; // => false\n
+
 `
