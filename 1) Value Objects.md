@@ -9,7 +9,8 @@ Because JavaScript adheres to the “pass-by-reference” principle for all Java
 자바스크립트는 모든 객체에 대하여 "참조를 통한 전달"(pass-by-reference) 원칙을 준수하기 때문에, ECMAScript 5 나 Harmony(ECMAScript5 이후 버전들)에 원시 타입을 저장하는 기본 예제는 없다.
 
 For example:
-`{code}
+`
+{code}
 var foo = new Number( 2 );
 var bar = new Number( 2 );
 foo === bar; // => false
