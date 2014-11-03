@@ -47,3 +47,52 @@ Consider a student grading application, where students aggregate percentage scor
 
 
 학생의 등급 어플리케이션을 생각해보자. 여기서 학생들의 백분율 점수 집계는 문자 등급 성적을(역주. A,B,C등급을 나타냄) 할당하고 학생이 통과했는지 또는 개선 여부를 결정하는 데 사용됩니다.
+
+var _ = require('underscore');
+ 
+var Grade = function( percentage ) {
+  this.percentage = percentage;
+  this.grade = this.grade( percentage ); 
+};
+ 
+Grade.prototype = _.extend( Grade.prototype, {
+ 
+  grades: [
+    { letter: 'A', minimumPercentage: 0.9, passing: true },
+    { letter: 'B', minimumPercentage: 0.8, passing: true },
+    { letter: 'C', minimumPercentage: 0.7, passing: true },
+    { letter: 'D', minimumPercentage: 0.6, passing: true },
+    { letter: 'F', minimumPercentage: 0,   passing: false }
+  ],
+ 
+  passingGradeLetters: function() {
+    return _.chain( this.grades ).where({ passing: true }).pluck('letter').value();
+  },
+ 
+  grade: function( percentage ) {
+    return _.find( this.grades, function( grade ) { return percentage >= grade.minimumPercentage; });
+  },
+ 
+  letterGrade: function() {
+    return this.grade.letter;
+  },
+ 
+  isPassing: function() {
+    return this.grade.passing
+  },
+ 
+  isImprovementFrom: function( grade ) {
+    return this.isBetterThan( grade );
+  },
+ 
+  isBetterThan: function( grade ) {
+    return this.percentage > grade.percentage;
+  },
+ 
+  valueOf: function() {
+    return this.percentage;
+  }
+ 
+});
+ 
+module.exports = Grade;
