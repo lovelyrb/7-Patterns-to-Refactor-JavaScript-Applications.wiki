@@ -28,4 +28,19 @@ The Number constructor, even though it provides a wrapper for primitives, is a P
 
 Thus, in the second example, foo does not equal bar, even though both Number instances represent the same integer value.
 
-따라서, 두 번째 예제에서는 foo와 bar는 
+따라서, 두 번째 예제에서 두 Number 인스턴스는 동일한 정수 값을 나타내고 있지만 foo와 bar는 같지 않다.
+
+But Value Objects offer a great place for domain logic to reside. 
+
+하지만, 값 객체는 도메인 로직이 존재하기 위한 좋은 장소를 제공한다.
+
+Almost every value in your application has logic associated with it, such as equality, and the best place for that logic is on an instance of a value object.
+
+어플리케이션에서 거의 모든 값들은 그것과 관련된 로직을 지니고 있고(예, 비교 연산) 그 로직에 대한 최적의 장소는 값 객체의 인스턴스이다.
+
+
+h3. Example
+Consider a student grading application, where students aggregate percentage scores are used to assign letter grades and determine whether or not the student is passing or is improving.
+
+예제.
+학생의 등급 어플리케이션을 생각해보자. 여기서 학생들의 백분율 점수 집계는 문자 등급 성적을(역주. A,B,C등급을 나타냄) 할당하고 학생이 통과했는지 또는 개선 여부를 결정하는 데 사용됩니다.
