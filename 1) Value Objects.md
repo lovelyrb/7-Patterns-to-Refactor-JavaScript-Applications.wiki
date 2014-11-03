@@ -40,7 +40,10 @@ Almost every value in your application has logic associated with it, such as equ
 
 
 h3. Example
-Consider a student grading application, where students aggregate percentage scores are used to assign letter grades and determine whether or not the student is passing or is improving.
 
 예제.
+
+Consider a student grading application, where students aggregate percentage scores are used to assign letter grades and determine whether or not the student is passing or is improving.
+
+
 학생의 등급 어플리케이션을 생각해보자. 여기서 학생들의 백분율 점수 집계는 문자 등급 성적을(역주. A,B,C등급을 나타냄) 할당하고 학생이 통과했는지 또는 개선 여부를 결정하는 데 사용됩니다.
