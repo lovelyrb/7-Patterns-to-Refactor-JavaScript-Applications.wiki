@@ -1,4 +1,4 @@
-## h2. Value Objects
+## Value Objects
 
 Bryan’s article describes Value Objects as “…simple objects whose equality is dependent on their value rather than an identity.” 
 
@@ -39,7 +39,7 @@ Almost every value in your application has logic associated with it, such as equ
 어플리케이션에서 거의 모든 값들은 그것과 관련된 로직을 지니고 있고(예, 비교 연산) 그 로직에 대한 최적의 장소는 값 객체의 인스턴스이다.
 
 
-h3. Example
+### Example
 
 예제.
 
