@@ -1,4 +1,4 @@
-h2. Value Objects
+## h2. Value Objects
 
 Bryan’s article describes Value Objects as “…simple objects whose equality is dependent on their value rather than an identity.” 
 
