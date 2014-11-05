@@ -20,7 +20,7 @@ foo === bar; // => false
 
 The first example assigns primitive integers to the variables foo and bar, which are equal by their value, even though primitives are technically still objects in JavaScript. 
 
-첫 번째 예제에서는 원시 타입 정수를 변수 foo와 bar에 바로 할당했다, 비록 이들의 값은 같을지라도 원시 요소들은 기술적으로 여전히 자바스크립트의 객체임을 알 수 있다. (역자. java와 같은 언어에는 new Integer(2);와 같은 것은 원시 타입임으로 true로 평가된다. 하지만 자바스크립트는 foo와 bar 각각이 다른 객체임으로 false다.)
+첫 번째 예제에서는 원시 타입 정수를 변수 foo와 bar에 바로 할당했다, 비록 이들의 값은 같을지라도 원시 요소들은 기술적으로 여전히 자바스크립트의 객체임을 알 수 있다. (역자. Java와 같은 언어에는 new Integer(2);와 같은 것은 원시 타입임으로 true로 평가된다. 하지만 자바스크립트에서는 foo와 bar 각각이 다른 객체임으로 false로 평가된다.)
 
 
 The Number constructor, even though it provides a wrapper for primitives, is a Plain Old JavaScript Object, and is therefore equal by reference, not value. 
@@ -142,11 +142,33 @@ myGrade === myOtherGrade; // false
 </code></pre>
 
 
-For converting your value object using JSON.stringify, the convention is to specify a method toJSON that returns the value you want stringified. If no toJSON method is specified, JSON.stringify will evaluate the valueOf method. If no valueOf method is defined, the object will evaluate as an object, which is almost certainly undesired.
+For converting your value object using JSON.stringify, the convention is to specify a method toJSON that returns the value you want stringified. 
 
-It is a good pattern to have the valueOf method return the same value that the object was initialized with, so that you can rebuild the object on the other end of the transport. This is particularly useful if the application has both a client-side and server-side application and share Value Objects. If you have the input and output use the same value, you can work with a Value Object on the server-side, send down the value to the client using valueOf, and then rebuild it on the client-side again.
+JSON.stringify를 이용하여 값 객체를 JSON 객체로 변환할 때, 컨벤션은 stringified하길 원하는 값을 반환하는 toJOSN 메소드를 정의한다.
 
+If no toJSON method is specified, JSON.stringify will evaluate the valueOf method. 
+
+만약 toJOSN 메소드가 정의되지 않았다면, JSON.stringify는 valueOf 메소드를 평가할 것이다.
+
+If no valueOf method is defined, the object will evaluate as an object, which is almost certainly undesired.
+
+valueOf 메소드가 정의되지 않았다면, 대부분 바라지 않겠지만 객체는 객체로 평가될 것이다.
+
+It is a good pattern to have the valueOf method return the same value that the object was initialized with, so that you can rebuild the object on the other end of the transport. 
+
+좋은 패턴은 오브젝트가 초기화 된 값과 동일한 값을 반환하는 valueOf 메소드가 있는 것이다.
+
+This is particularly useful if the application has both a client-side and server-side application and share Value Objects. 
+
+만약 어플리케이션이 서버 단과 클라이언트 단이 값 객체를 함께 사용하고 있다면 이것은 특히 유용하다.
+
+If you have the input and output use the same value, you can work with a Value Object on the server-side, send down the value to the client using valueOf, and then rebuild it on the client-side again.
+
+같은 값을 사용하는 input과 output가 있다면, 서버 단에서 값 객체를 사용해서 처리한 후, valueOf를 사용할 클라이언트로 값을 전달하고, 클라이언트 단에서 다시 재 생성 한다.
+ 
 If you prefer a more functional programming approach to Value Objects, you can add methods to the constructor function instead of the prototype. Consider the following example:
+
+값 객체에 접근하는 더 많은 함수형 프로그래밍을 선호한다면, 메소드들을 프로토타입이 대신 생성자 함수에 추가할 수 있다. 다음 예제를 살펴보자:
 
 
 <pre><code>
@@ -160,3 +182,5 @@ Grade.equal( myFirstGrade, mySecondGrade ) // => true
 </code></pre>
 
 Both the object-oriented approach and the functional approach are valid, it just depends on your particular style.
+
+객체 지향적 접근과 함수형 접근 모두 유효하고, 단지 당신의 방식에 따라 달라질 뿐이다.
