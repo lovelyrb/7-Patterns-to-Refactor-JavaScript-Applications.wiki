@@ -40,14 +40,11 @@ Almost every value in your application has logic associated with it, such as equ
 어플리케이션에서 거의 모든 값들은 그것과 관련된 로직을 지니고 있고(예, 비교 연산) 그 로직에 대한 최적의 장소는 값 객체의 인스턴스이다.
 
 
-### Example
-
-예제.
+h3. Example
 
 Consider a student grading application, where students aggregate percentage scores are used to assign letter grades and determine whether or not the student is passing or is improving.
 
-
-학생의 등급 어플리케이션을 생각해보자. 여기서 학생들의 백분율 점수 집계는 문자 등급 성적을(역주. A,B,C등급을 나타냄) 할당하고 학생이 통과했는지 또는 개선 여부를 결정하는 데 사용됩니다.
+학생의 등급 어플리케이션을 생각해보자. 여기서 학생들의 백분율 점수 집계는 문자 등급 성적을(역주. A,B,C등급을 나타냄) 할당하고 학생이 통과했는지 또는 개선 여부를 결정하는 데 사용된다.
 
 
 <pre><code>
@@ -100,3 +97,66 @@ Grade.prototype = _.extend( Grade.prototype, {
  
 module.exports = Grade;
 </code></pre>
+
+
+This has the added benefit of making your code base much more expressive, allowing you two write code such as:
+
+이것은 당신의 코드 베이스가 더 많은 표현이 가능하도록 하는 추가적인 이점이 있어서 다음과 같은 두 코드를 가능하게 한다:
+
+<pre><code>
+var firstStudent = { grade: new Grade(0.45) };
+var secondStudent = { grade: new Grade(0.70) };
+ 
+firstStudent.grade.isPassing() //=> false
+firstStudent.grade.isBetterThan( secondStudent.grade ); //=> false
+</code></pre>
+
+A couple things to note about integrating Value Objects into an application:
+
+어플리케이션에 값 객체를 통합함에 있어 몇 가지 주의 사항:
+
+The valueOf and toString methods have special purposes in the ECMAScript specification, and are suggested for all custom Value Objects. 
+
+ECMAScript 명세에 의해 'valueOf, toString' 메소드들은 특별한 목적을 가지고 있으며, 모든 값 객체에 대해 제공하고 있다.
+
+Using the above Grade object, we have enabled it for standard ECMAScript syntax using the valueOf method we defined, giving us:
+
+위의 학년 객체를 사용해서, 우리가 정의해 놓은 valueOf 메소드를 사용하여 표준 ECMASCript 구문을 이용할 수 있다. 
+
+<pre><code>
+var myGrade = new Grade(0.65);
+alert('My Grade is ' + myGrade + '!'); // alerts, 'My Grade is 0.65!'
+ 
+var myOtherGrade = new Grade(0.75);
+myGrade < myOtherGrade; // true
+</code></pre>
+
+Even if two separate objects return the same value from valueOf, they will still not evaluate as equal using ===
+
+만약 두 객체가 valueOf를 통해 같은 값을 반환할지라도, 그들은 여전히 === 를 통해 같다고 평가되진 않는다.
+
+<pre><code>
+var myGrade = new Grade(0.65);
+var myOtherGrade = new Grade(0.65);
+myGrade === myOtherGrade; // false
+</code></pre>
+
+
+For converting your value object using JSON.stringify, the convention is to specify a method toJSON that returns the value you want stringified. If no toJSON method is specified, JSON.stringify will evaluate the valueOf method. If no valueOf method is defined, the object will evaluate as an object, which is almost certainly undesired.
+
+It is a good pattern to have the valueOf method return the same value that the object was initialized with, so that you can rebuild the object on the other end of the transport. This is particularly useful if the application has both a client-side and server-side application and share Value Objects. If you have the input and output use the same value, you can work with a Value Object on the server-side, send down the value to the client using valueOf, and then rebuild it on the client-side again.
+
+If you prefer a more functional programming approach to Value Objects, you can add methods to the constructor function instead of the prototype. Consider the following example:
+
+
+<pre><code>
+Grade.equal = function( grade1, grade2 ) {
+  return grade1.valueOf() === grade2.valueOf();
+}
+ 
+var myFirstGrade = new Grade( 0.7 );
+var mySecondGrade = new Grade( 0.7 );
+Grade.equal( myFirstGrade, mySecondGrade ) // => true
+</code></pre>
+
+Both the object-oriented approach and the functional approach are valid, it just depends on your particular style.
