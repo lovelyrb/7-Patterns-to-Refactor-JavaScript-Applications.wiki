@@ -42,7 +42,7 @@ Service Objects should be invoked, perform their immediate operations (whether s
 서비스 객체는 호출된 후 즉각적으로 작업을 수행하고(동기적이던 비동기적이던) 종료해야 한다.
 
 
-h3. Example
+h2. Example
 
 A program written for a teacher to grade their students has an end-of-year process which determines whether or not the student passed.
 
