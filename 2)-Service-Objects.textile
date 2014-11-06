@@ -1,19 +1,29 @@
 h1. Service Objects
 
 Service Objects are objects that perform a discrete operation or action. 
+
 서비스 객체란 개별 작업이나 동작을 수행하는 객체이다.
 
 When a process becomes complex, hard to test, or touches more than one type of model, a Service Object can come in handy for cleaning up your code base.
+
 프로세스가 복잡해지고, 테스트가 어려워지거나, 여러 타입의 모델들을 건드려야 할 때, 서비스 객체는 코드 베이스를 깔끔하게 만드는데 도움을 준다.
 
 
 
 The goal of a Service Object is to isolate an operation, and should aim to follow these principles:
+
 서비스 객체의 목표는 작업을 분리하고, 다음 원칙들을 따르는 것을 목표로 한다.
 
-Strict with input and output. 
-입력과 출력을 분명히 한다.
+h3. Strict with input and output. 
+입력과 출력에 엄격해라.
 
 Service Objects should be designed to handle a very specific process so we can forego the Robustness Principle in favor of creating a tool for a very discrete purpose.
-Documented thoroughly. This module will be extracted out of the place it’s being executed, therefore it’s even more imperative that the object’s intent and use be well-explained.
+
+서비스 객체는 매우 세밀하게 프로세스를 처리하도록 구성되어야 아주 별개의 목적을 위한 도구를 만드는 데 찬성하는 강건성의 원칙을(Be tolerant of inputs, strict on outputs 입력에 관대하고 출력에 엄격하라) 선행 할 수 있다.
+
+
+h3. Documented thoroughly. 
+철저하게 문서화 하라.
+
+This module will be extracted out of the place it’s being executed, therefore it’s even more imperative that the object’s intent and use be well-explained.
 Terminates after operation is complete. This pattern should not be conflated with a worker process, which could set an interval, listen for web socket messages continuously, or some other operation to which there is no immediate end. Service Objects should be invoked, perform their immediate operations (whether synchronous or asynchronous), and terminate.
