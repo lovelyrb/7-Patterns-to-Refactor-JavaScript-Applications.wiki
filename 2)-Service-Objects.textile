@@ -14,7 +14,7 @@ The goal of a Service Object is to isolate an operation, and should aim to follo
 
 서비스 객체의 목표는 작업을 분리하고, 다음 원칙들을 따르는 것을 목표로 한다.
 
-h3. Strict with input and output. 
+h5. Strict with input and output. 
 입력과 출력에 엄격해라.
 
 Service Objects should be designed to handle a very specific process so we can forego the Robustness Principle in favor of creating a tool for a very discrete purpose.
@@ -22,8 +22,159 @@ Service Objects should be designed to handle a very specific process so we can f
 서비스 객체는 매우 세밀하게 프로세스를 처리하도록 구성되어야 아주 별개의 목적을 위한 도구를 만드는 데 찬성하는 강건성의 원칙을(Be tolerant of inputs, strict on outputs 입력에 관대하고 출력에 엄격하라) 선행 할 수 있다.
 
 
-h3. Documented thoroughly. 
+h5. Documented thoroughly. 
 철저하게 문서화 하라.
 
 This module will be extracted out of the place it’s being executed, therefore it’s even more imperative that the object’s intent and use be well-explained.
-Terminates after operation is complete. This pattern should not be conflated with a worker process, which could set an interval, listen for web socket messages continuously, or some other operation to which there is no immediate end. Service Objects should be invoked, perform their immediate operations (whether synchronous or asynchronous), and terminate.
+
+이 모듈은 실행되는 위치에서 추출할 수 있는데, 따라서 객체의 의도와 사용이 잘 설명되어야 함은 더욱 필수적이다. 
+
+
+h5. Terminates after operation is complete.
+작업이 완료되면 종료한다. 
+
+This pattern should not be conflated with a worker process, which could set an interval, listen for web socket messages continuously, or some other operation to which there is no immediate end. 
+
+이 패턴은 간격을 설정하거나, 계속적으로 웹 소켓 메시지를 듣거나, 즉각적으로 끝나지 않는 다른 작업과 같은 작업자 프로세스에 포함돼서는 안된다.
+
+Service Objects should be invoked, perform their immediate operations (whether synchronous or asynchronous), and terminate.
+
+서비스 객체는 호출된 후 즉각적으로 작업을 수행하고(동기적이던 비동기적이던) 종료해야 한다.
+
+
+h2. Example
+
+A program written for a teacher to grade their students has an end-of-year process which determines whether or not the student passed.
+
+학생 성적 평가를 해야 하는 선생님을 위해 만들어 진 프로그램은 학생이 통과했는지 여부를 판단하는 연말 프로세스가 있다.
+
+The process takes all assignments to be evaluated, finds the average of the percentage grades, and then assigns the grade to the student.
+
+이 프로세스에는 평가될 모든 과제들과 백분율 점수의 평균을 가지고 학생에게 등급을 부여한다.  
+
+<pre><code>
+var _ = require('underscore');
+ 
+var DetermineStudentPassingStatus = function( student ) {
+  this.student = student;
+}
+ 
+DetermineStudentPassingStatus.prototype = _.extend( DetermineStudentPassingStatus.prototype, {
+ 
+  minimumPassingPercentage: 0.6,
+ 
+  fromAssignments: function( assignments ) {
+    return _.compose(
+      this.determinePassingStatus.bind( this ),
+      this.averageAssignmentGrade,
+      this.extractAssignmentGrades
+    )( assignments );
+  },
+ 
+  extractAssignmentGrades: function( assignments ) {
+    return _.pluck( assignments, 'grade' );
+  },
+ 
+  averageAssignmentGrade: function( grades ) {
+    return grades.reduce( function( memo, grade ) {
+      return memo + grade.percentage;
+    }, 0) / grades.length;
+  },
+ 
+  determinePassingStatus: function( averageGrade ) {
+    return averageGrade >= this.minimumPassingPercentage;
+  }
+ 
+});
+ 
+module.exports = DetermineStudentPassingStatus;
+</code></pre>
+
+By extracting this logic into a single module, we provide a centralized location for any future hooks in this action. 
+
+이 로직을 단일 모듈로 추출하면, 우리는 이 액션의 미래 어떤 고리들에 대한 중앙집권적 위치(?)를 제공하게 된다. 
+ 
+For example, if an email needs to be sent to the parent if the student is not passing, we can easily add this to the object’s workflow by either adding another method or, even better, use another Service Object.
+
+예를 들면, 학생이 통과하지 못했을 경우, 그의 부모님에게 이메일을 전송해야할 필요가 있다. 우리는 새로운 메소드를 추가하거나, 아니면 더 나은 방법으로 다른 서비스 객체를 사용하여 객체의 작업 흐름에 손쉽게 추가 할 수 있다.
+
+h3. Testing
+
+Even if the action grows in complexity, the test suite can still stay focused on this single operation, preventing large test files and cumbersome environment preparation.
+
+작업의 복잡성이 커질 경우에도, 테스트 스위트는 여전히 단일 작업에 초점을 맞춰 머무를 수 있고, 큰 테스트 파일이나 번거로운 환경 준비를 예방 할 수 있다.
+
+<pre><code>
+var expect = require('chai').expect;
+var DetermineStudentPassingStatus = require('./determineStudentPassingStatus');
+var Grade = require('./grade');
+ 
+describe('DetermineStudentPassingStatus', function(){
+  var student = {};
+  var assignments = [
+    {grade: new Grade(0.5)},
+    {grade: new Grade(0.8)},
+    {grade: new Grade(0.9)},
+    {grade: new Grade(0.6)},
+  ];
+  var determineStudentPassingStatus = new DetermineStudentPassingStatus( student );
+ 
+  describe('#extractAssignmentGrades', function(){
+    
+    it('returns an array of grade value objects', function(){
+      var grades = determineStudentPassingStatus.extractAssignmentGrades( assignments );
+      expect( grades[0] ).to.be.an.instanceof( Grade );
+    });
+ 
+  });
+ 
+  describe('#averageAssignmentGrade', function(){
+    
+    it('returns the average of all of the grades', function(){
+      var grades = determineStudentPassingStatus.extractAssignmentGrades( assignments );
+      var averageGrade = determineStudentPassingStatus.averageAssignmentGrade( grades );
+      expect( averageGrade ).to.equal( ( (0.5 + 0.8 + 0.9 + 0.6) / 4 ) );
+    });
+ 
+  });
+ 
+  describe('#determinePassingStatus', function(){
+    
+    it('returns whether or not the student is passing', function(){
+      var grades = determineStudentPassingStatus.extractAssignmentGrades( assignments );
+      var averageGrade = determineStudentPassingStatus.averageAssignmentGrade( grades );
+      var passing = determineStudentPassingStatus.determinePassingStatus( averageGrade );
+      expect( passing ).to.be.true;
+    });
+ 
+  });
+ 
+  describe('#fromAssignments', function(){
+    var passing;
+ 
+    it('returns the correct passing state', function(){
+      passing = determineStudentPassingStatus.fromAssignments( assignments );
+      expect( passing ).to.be.true;
+ 
+      // overwrite to test false return
+      assignments = [
+        {grade: new Grade(0.5)},
+        {grade: new Grade(0.4)},
+        {grade: new Grade(0.8)},
+        {grade: new Grade(0.6)},
+      ];
+      passing = determineStudentPassingStatus.fromAssignments( assignments );
+      expect( passing ).to.be.false;
+    });
+    
+  });
+ 
+});
+</code></pre>
+
+
+Service Objects can be an extremely valuable tool in cleaning up and refactoring your code. Isolating actions keeps logic clean, orderly, easy to test, and ultimately leads to a more maintainable code base.
+
+In the next post, we’ll take a look at Form Objects, which can make form validation and persistence easy and context-specific.
+
+Special thanks to Justin Reidy and Anisha Vasandani for editorial and code review.
