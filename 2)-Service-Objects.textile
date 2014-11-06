@@ -99,7 +99,6 @@ For example, if an email needs to be sent to the parent if the student is not pa
 예를 들면, 학생이 통과하지 못했을 경우, 그의 부모님에게 이메일을 전송해야할 필요가 있다. 우리는 새로운 메소드를 추가하거나, 아니면 더 나은 방법으로 다른 서비스 객체를 사용하여 객체의 작업 흐름에 손쉽게 추가 할 수 있다.
 
 h2. Testing
-테스트
 
 Even if the action grows in complexity, the test suite can still stay focused on this single operation, preventing large test files and cumbersome environment preparation.
 
