@@ -180,7 +180,10 @@ Service Objects can be an extremely valuable tool in cleaning up and refactoring
 
 Isolating actions keeps logic clean, orderly, easy to test, and ultimately leads to a more maintainable code base.
 
+작업을 분리하는 것은 로직을 깔끔하게 유지하고, 정돈하며, 테스트를 쉽게 한다. 그리고 궁극적으로 코드 베이스를 유지보수 할 수 있도록 한다.
 
 In the next post, we’ll take a look at Form Objects, which can make form validation and persistence easy and context-specific.
+
+다음 포스트에선, Form 검증과 낮은 지속성을 가지며 특정 문맥에 맞게 만들 수 있는 *Form 오브젝트* 에 대해 살펴볼 것 이다.
 
 Special thanks to Justin Reidy and Anisha Vasandani for editorial and code review.
