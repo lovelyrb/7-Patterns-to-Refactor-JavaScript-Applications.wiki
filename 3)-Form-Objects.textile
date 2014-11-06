@@ -1,8 +1,18 @@
 h1. Form Objects
 
-Forms often have complex logic applied to them. In general, the logic breaks down into the following categories: validation, persistence or other operations, and feedback
+Forms often have complex logic applied to them. 
 
-A Form Object can encapsulate all associated logic into a single object, keeping it focused, isolated, and easy to test. You may have a sign up form that creates an account, so an associated Form Object could handle the following logic:
+Form은 종종 복잡한 로직이 적용되어 있다.
+
+In general, the logic breaks down into the following categories: validation, persistence or other operations, and feedback.
+
+일반적으로, 로직은 다음과 같은 분야로 나누어진다 : 유효성, 지속성 또는 다른 연산, 그리고 피드백
+
+A Form Object can encapsulate all associated logic into a single object, keeping it focused, isolated, and easy to test.
+
+Form 객체는 모든 관련 로직을 하나의 객체로 캡슐화 할 수 있는데, 그것을 유지하는 것은 고립화와 간단한 테스트다.
+
+You may have a sign up form that creates an account, so an associated Form Object could handle the following logic:
 
 h5. Make sure all fields that are required are present
 
