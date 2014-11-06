@@ -4,13 +4,13 @@ Forms often have complex logic applied to them. In general, the logic breaks dow
 
 A Form Object can encapsulate all associated logic into a single object, keeping it focused, isolated, and easy to test. You may have a sign up form that creates an account, so an associated Form Object could handle the following logic:
 
-h3. Make sure all fields that are required are present
+h5. Make sure all fields that are required are present
 
-h3. Make sure all values are valid
+h5. Make sure all values are valid
 
-h3. Persist the data to the database
+h5. Persist the data to the database
 
-h3. Provide success or error feedback to the user
+h5. Provide success or error feedback to the user
 
 Placing model validations on the Form Object instead of on a centralized model is perhaps counter-intuitive, since you may have to repeat these validations across multiple Form Objects that affect the same model. One question to ask is: where do you want the guards placed in the life-cycle of a form submission? Personally, I favor keeping validations closer to the form than the database, so we can provide quicker feedback. It also feels more semantic that the validations should be just on the other side of the submit click instead of deep in a model definition. This also gives you fine-tuned control over the validations in their specific context and not guard against all scenarios on the model.
 
