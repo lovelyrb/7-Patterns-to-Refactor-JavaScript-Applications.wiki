@@ -6,23 +6,50 @@ Form은 종종 복잡한 로직이 적용되어 있다.
 
 In general, the logic breaks down into the following categories: validation, persistence or other operations, and feedback.
 
-일반적으로, 로직은 다음과 같은 분야로 나누어진다 : 유효성, 지속성 또는 다른 연산, 그리고 피드백
+일반적으로, 로직은 다음과 같은 분야로 나누어진다 : '유효성', '지속성' 또는 '다른 연산', 그리고 '피드백'
+
 
 A Form Object can encapsulate all associated logic into a single object, keeping it focused, isolated, and easy to test.
 
-Form 객체는 모든 관련 로직을 하나의 객체로 캡슐화 할 수 있는데, 그것을 유지하는 것은 고립화와 쉬운 테스트다.
+Form 객체는 모든 관련 로직을 하나의 객체로 캡슐화 할 수 있는데, 그것을 유지하는 것은 분리와 쉬운 테스트다.
+
+
+
+
+
 
 You may have a sign up form that creates an account, so an associated Form Object could handle the following logic:
 
+계정을 만드는 등록 폼을 만든다면, 관련된 폼 객체는 다음 로직에 따라 처리 될 것이다.
+
+
 h5. Make sure all fields that are required are present
+반드시 필요한 모든 필드들이 존재하고 있는지 확인한다.
 
 h5. Make sure all values are valid
+모든 값이 유효한지 확인한다.
 
 h5. Persist the data to the database
+모든 데이터는 데이터베이스에 유지한다.
 
 h5. Provide success or error feedback to the user
+사용자에게 성공이나 실패에 대한 피드백을 제공한다.
 
-Placing model validations on the Form Object instead of on a centralized model is perhaps counter-intuitive, since you may have to repeat these validations across multiple Form Objects that affect the same model. One question to ask is: where do you want the guards placed in the life-cycle of a form submission? Personally, I favor keeping validations closer to the form than the database, so we can provide quicker feedback. It also feels more semantic that the validations should be just on the other side of the submit click instead of deep in a model definition. This also gives you fine-tuned control over the validations in their specific context and not guard against all scenarios on the model.
+Placing model validations on the Form Object instead of on a centralized model is perhaps counter-intuitive, since you may have to repeat these validations across multiple Form Objects that affect the same model. 
+
+모델 검증에 중앙 집중식 모델 대신에 폼 객체를 배치한다면, 이러한 유효성 검사를 동일한 모델에 영향을 끼치는 여러 폼 객체에서  반복해야 할 수 있기 때문에 아마 반-직관적일 것이다.???
+
+One question to ask is: where do you want the guards placed in the life-cycle of a form submission? 
+
+Personally, I favor keeping validations closer to the form than the database, so we can provide quicker feedback.
+
+It also feels more semantic that the validations should be just on the other side of the submit click instead of deep in a model definition. 
+
+This also gives you fine-tuned control over the validations in their specific context and not guard against all scenarios on the model.
+
+
+
+
 
 In fact, if we think about it on a higher level, we are in a way off-loading the concept of a “Model” to the Form Objects and treating our “Model” objects like Data Access Objects, or DAOs. If this is to be true, there has to be a bond of trust between the Model and the Form Object that what is being sent to the model is pure. From an application architecture standpoint, this can be a really nice design pattern.
 
