@@ -1,10 +1,12 @@
 h1. Value Objects
 
 Bryan’s article describes Value Objects as “…simple objects whose equality is dependent on their value rather than an identity.” 
+
 Bryan의 글에는 Value Object를 이렇게 묘사했다. "비교시 자신의 상태보다 값(value)을 우선하는 단순한 객체다."
 
 
 Because JavaScript adheres to the “pass-by-reference” principle for all JavaScript objects, there are no native examples of this in ECMAScript5 or even Harmony, save for primitives. 
+
 자바스크립트는 모든 객체에 대하여 "참조를 통한 전달"(pass-by-reference) 원칙을 준수하기 때문에, ECMAScript 5 나 Harmony(ECMAScript5 이후 버전들)에 원시 타입을 저장하는 기본 예제는 없다.
 
 For example:
@@ -18,25 +20,32 @@ foo === bar; // => false
 </code></pre>
 
 The first example assigns primitive integers to the variables foo and bar, which are equal by their value, even though primitives are technically still objects in JavaScript. 
+
 첫 번째 예제에서는 원시 타입 정수를 변수 foo와 bar에 바로 할당했다, 비록 이들의 값은 같을지라도 원시 요소들은 기술적으로 여전히 자바스크립트의 객체임을 알 수 있다. (역자. Java와 같은 언어에는 new Integer(2);와 같은 것은 원시 타입임으로 true로 평가된다. 하지만 자바스크립트에서는 foo와 bar 각각이 다른 객체임으로 false로 평가된다.)
 
 
 The Number constructor, even though it provides a wrapper for primitives, is a Plain Old JavaScript Object, and is therefore equal by reference, not value. 
+
 정수 생성자가 원시 타입의 래퍼를 제공할지라도, 값이 아닌 참조에 의해 비교 연산을 하는 그저 평범하고 구식의 자바스크립트 객체일 뿐이다. 
 
 Thus, in the second example, foo does not equal bar, even though both Number instances represent the same integer value.
+
 따라서, 두 번째 예제에서 두 Number 인스턴스는 동일한 정수 값을 나타내고 있지만 foo와 bar는 같지 않다.
 
+
 But Value Objects offer a great place for domain logic to reside. 
+
 하지만, 값 객체는 도메인 로직이 존재하기 위한 좋은 장소를 제공한다.
 
 Almost every value in your application has logic associated with it, such as equality, and the best place for that logic is on an instance of a value object.
+
 어플리케이션에서 거의 모든 값들은 그것과 관련된 로직을 지니고 있고(예, 비교 연산) 그 로직에 대한 최적의 장소는 값 객체의 인스턴스이다.
 
 
 h3. Example
 
 Consider a student grading application, where students aggregate percentage scores are used to assign letter grades and determine whether or not the student is passing or is improving.
+
 학생의 등급 어플리케이션을 생각해보자. 여기서 학생들의 백분율 점수 집계는 문자 등급 성적을(역주. A,B,C등급을 나타냄) 할당하고 학생이 통과했는지 또는 개선 여부를 결정하는 데 사용된다.
 
 
@@ -93,6 +102,7 @@ module.exports = Grade;
 
 
 This has the added benefit of making your code base much more expressive, allowing you two write code such as:
+
 이것은 당신의 코드 베이스가 더 많은 표현이 가능하도록 하는 추가적인 이점이 있어서 다음과 같은 두 코드를 가능하게 한다:
 
 <pre><code>
@@ -105,12 +115,15 @@ firstStudent.grade.isBetterThan( secondStudent.grade ); //=> false
 
 
 A couple things to note about integrating Value Objects into an application:
+
 어플리케이션에 값 객체를 통합함에 있어 몇 가지 주의 사항:
 
 The valueOf and toString methods have special purposes in the ECMAScript specification, and are suggested for all custom Value Objects. 
+
 ECMAScript 명세에 의해 'valueOf, toString' 메소드들은 특별한 목적을 가지고 있으며, 모든 값 객체에 대해 제공하고 있다.
 
 Using the above Grade object, we have enabled it for standard ECMAScript syntax using the valueOf method we defined, giving us:
+
 위의 학년 객체를 사용해서, 우리가 정의해 놓은 valueOf 메소드를 사용하여 표준 ECMASCript 구문을 이용할 수 있다. 
 
 <pre><code>
@@ -122,6 +135,7 @@ myGrade < myOtherGrade; // true
 </code></pre>
 
 Even if two separate objects return the same value from valueOf, they will still not evaluate as equal using ===
+
 만약 두 객체가 valueOf를 통해 같은 값을 반환할지라도, 그들은 여전히 === 를 통해 같다고 평가되진 않는다.
 
 <pre><code>
@@ -132,25 +146,32 @@ myGrade === myOtherGrade; // false
 
 
 For converting your value object using JSON.stringify, the convention is to specify a method toJSON that returns the value you want stringified. 
+
 JSON.stringify를 이용하여 값 객체를 JSON 객체로 변환할 때, 컨벤션은 stringified하길 원하는 값을 반환하는 toJOSN 메소드를 정의한다.
 
 If no toJSON method is specified, JSON.stringify will evaluate the valueOf method. 
+
 만약 toJOSN 메소드가 정의되지 않았다면, JSON.stringify는 valueOf 메소드를 평가할 것이다.
 
 If no valueOf method is defined, the object will evaluate as an object, which is almost certainly undesired.
+
 valueOf 메소드가 정의되지 않았다면, 대부분 바라지 않겠지만 객체는 객체로 평가될 것이다.
 
 
 It is a good pattern to have the valueOf method return the same value that the object was initialized with, so that you can rebuild the object on the other end of the transport. 
+
 좋은 패턴은 오브젝트가 초기화 된 값과 동일한 값을 반환하는 valueOf 메소드가 있는 것이다.
 
 This is particularly useful if the application has both a client-side and server-side application and share Value Objects. 
+
 만약 어플리케이션의 서버 단과 클라이언트 단에서 같은 값 객체를 함께 사용하고 있다면 이것은 특히 유용하다.
 
 If you have the input and output use the same value, you can work with a Value Object on the server-side, send down the value to the client using valueOf, and then rebuild it on the client-side again.
+
 같은 값을 사용하는 입력과 출력이 있다면, 서버 단에서 값 객체를 사용해서 처리한 후, valueOf를 사용할 클라이언트로 값을 전달하고, 클라이언트 단에서 다시 재 생성 한다.
  
 If you prefer a more functional programming approach to Value Objects, you can add methods to the constructor function instead of the prototype. Consider the following example:
+
 값 객체에 접근하는 더 많은 함수형 프로그래밍을 선호한다면, 메소드들을 프로토타입이 대신 생성자 함수에 추가할 수 있다. 다음 예제를 살펴보자:
 
 
@@ -165,4 +186,5 @@ Grade.equal( myFirstGrade, mySecondGrade ) // => true
 </code></pre>
 
 Both the object-oriented approach and the functional approach are valid, it just depends on your particular style.
+
 객체 지향적 접근과 함수형 접근 모두 유효하고, 단지 당신의 방식에 따라 달라질 뿐이다.
