@@ -10,7 +10,7 @@ In general, the logic breaks down into the following categories: validation, per
 
 A Form Object can encapsulate all associated logic into a single object, keeping it focused, isolated, and easy to test.
 
-Form 객체는 모든 관련 로직을 하나의 객체로 캡슐화 할 수 있는데, 그것을 유지하는 것은 고립화와 간단한 테스트다.
+Form 객체는 모든 관련 로직을 하나의 객체로 캡슐화 할 수 있는데, 그것을 유지하는 것은 고립화와 쉬운 테스트다.
 
 You may have a sign up form that creates an account, so an associated Form Object could handle the following logic:
 
