@@ -187,3 +187,5 @@ In the next post, we’ll take a look at Form Objects, which can make form valid
 다음 포스트에선, Form 검증과 낮은 지속성을 가지며 특정 문맥에 맞게 만들 수 있는 *Form 오브젝트* 에 대해 살펴볼 것 이다.
 
 Special thanks to Justin Reidy and Anisha Vasandani for editorial and code review.
+
+편집과 코드리뷰에 도움을 준 Justin Reidy와 Anisha Vasandani 감사를 전한다.
