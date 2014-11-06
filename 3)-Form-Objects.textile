@@ -15,6 +15,7 @@ In fact, if we think about it on a higher level, we are in a way off-loading the
 Let’s take a look at two examples, one demonstrating a full Form Object that covers all form operations and one that is a Validation Object that can be sequenced with other components.
 
 h2. Example
+
 Let’s imagine a teacher is registering new students for the school year. The application can hand the form data off to the Form Object for handling all aspects of its processing flow:
 
 <pre><code>
@@ -173,6 +174,7 @@ new NewStudentFormValidator( formData ).validate()
 You see how we defined the Validator Object once and can use it in each entry point to the database, guarding it consistently across all fronts. This approach can help keep things DRY and organized, but if you find it easier to see everything in one (potentially large) Form Object instead of having the process divided up between specialized components, that’s completely valid, too. It’s all about what type of composition feels best to you and your team.
 
 h2. Testing
+
 No matter how you compose your Form Objects, testing is made simpler by extracting it out of the application stack. All you have to do is compose an object composed of the form data you want to test, and send it through. It’s a good practice to make sure you test the error handling, too, to make sure that all applicable errors are sent back to the application for messaging to the user.
 
 <pre><code>
