@@ -1,0 +1,233 @@
+h1. Form Objects
+Forms often have complex logic applied to them. In general, the logic breaks down into the following categories: validation, persistence or other operations, and feedback
+
+A Form Object can encapsulate all associated logic into a single object, keeping it focused, isolated, and easy to test. You may have a sign up form that creates an account, so an associated Form Object could handle the following logic:
+
+Make sure all fields that are required are present
+Make sure all values are valid
+Persist the data to the database
+Provide success or error feedback to the user
+Placing model validations on the Form Object instead of on a centralized model is perhaps counter-intuitive, since you may have to repeat these validations across multiple Form Objects that affect the same model. One question to ask is: where do you want the guards placed in the life-cycle of a form submission? Personally, I favor keeping validations closer to the form than the database, so we can provide quicker feedback. It also feels more semantic that the validations should be just on the other side of the submit click instead of deep in a model definition. This also gives you fine-tuned control over the validations in their specific context and not guard against all scenarios on the model.
+
+In fact, if we think about it on a higher level, we are in a way off-loading the concept of a “Model” to the Form Objects and treating our “Model” objects like Data Access Objects, or DAOs. If this is to be true, there has to be a bond of trust between the Model and the Form Object that what is being sent to the model is pure. From an application architecture standpoint, this can be a really nice design pattern.
+
+Let’s take a look at two examples, one demonstrating a full Form Object that covers all form operations and one that is a Validation Object that can be sequenced with other components.
+
+h2. Example
+Let’s imagine a teacher is registering new students for the school year. The application can hand the form data off to the Form Object for handling all aspects of its processing flow:
+
+<pre><code>
+var _ = require('underscore');
+var async = require('async');
+var Q = require('q');
+ 
+var NewStudentForm = function( formData ) {
+  this.formData = formData;
+};
+ 
+NewStudentForm.prototype = _.extend( NewStudentForm.prototype, {
+  
+  process: function() {
+    this.token = Q.defer();
+ 
+    async.series([
+      this.validate,
+      this.persist,
+    ], this.result );
+    
+    return this.token.promise;
+  },
+ 
+  validate: function( next ) {
+    // validate object properties,
+    // e.g. required fields, pattern matching, etc
+    next();
+  },
+ 
+  persist: function( next ) {
+    // persistence, such as write to DB or send to server
+    new CreateNewStudent( this.formData ).run()
+      .then(function() {
+        next();
+      })
+      .fail( next );
+  },
+ 
+  result: function( err ) {
+    // resolve or reject the deferred
+    if ( err ) {
+      this.error( err );
+      this.token.reject( err );
+    } else {
+      this.token.resolve();
+    }
+  }
+ 
+  error: function( err ) {
+    // send errors back to the user
+  }
+ 
+});
+</code></pre>
+
+This form gives us a short, expressive API for executing this form in our main application components, like in a controller or a client-side view:
+
+<pre><code>
+new NewStudentForm( formData ).process()
+  .then(function() {
+    // success callback
+  })
+  .fail(function() {
+    // error callback
+  });
+</code></pre>
+
+One of the awesome things about Form Objects in the JavaScript environment is their potential for reuse. We may want to validate the form on the client-side before it is ever sent up to the server for processing, but we wouldn’t want to only validate on the client since a user can manipulate those validations, so we also want to have it guard on the server. We may also want to guard against an API call, too.
+
+If we think creatively about the composition of Form Objects, we can create a consistent API on all sides of the application. For example, if instead of a Form Object that encompasses all aspects of form processing, we create a Validation Object that only guards form values, we can use it to compose consistent, expressive and context-specific process flows:
+
+<pre><code>
+var _ = require('underscore');
+var async = require('async');
+var Q = require('q');
+ 
+var NewStudentFormValidator = function( formData ) {
+  this.formData = formData;
+};
+ 
+NewStudentFormValidator.prototype = _.extend( NewStudentFormValidator.prototype, {
+  
+  validate: function() {
+    this.token = Q.defer();
+ 
+    async.series([
+      this.validateEmail,
+      this.validatePhoneNumber
+      // any other validations
+    ], this.result );
+    
+    return this.token.promise;
+  },
+ 
+  validateEmail: function( next ) {
+    // run email validation
+    next();
+  },
+ 
+  validatePhoneNumber: function( next ) {
+    // run phone number validation
+    next();
+  },
+ 
+  result: function( err ) {
+    // resolve or reject the deferred
+    if ( err ) {
+      this.token.reject( err );
+    } else {
+      this.token.resolve();
+    }
+  }
+ 
+});
+</code></pre>
+
+This approach is nice because we can start to favor flexible composition over large, monolithic objects.
+
+<pre><code>
+// Client-side
+new NewStudentFormValidator( formData ).validate()
+  .then(function() {
+    // submit form to server via standard HTTP form
+    // or via AJAX
+  })
+  .fail(function( err ) {
+    // message errors to user
+  });
+ 
+// Server-side (application route)
+new NewStudentFormValidator( formData ).validate()
+  .then(function() {
+    return new CreateNewStudent( formData ).run();
+  })
+  .then(function() {
+    // send user to the success page
+  })
+  .fail(function( err ) {
+    // set flash, send user back to form
+  });
+ 
+// Server-side (API route)
+new NewStudentFormValidator( formData ).validate()
+  .then(function() {
+    return new CreateNewStudent( formData ).run();
+  })
+  .then(function() {
+    // send 200 OK
+  })
+  .fail(function( err ) {
+    // send 422 with errors
+  });
+</code></pre>
+
+You see how we defined the Validator Object once and can use it in each entry point to the database, guarding it consistently across all fronts. This approach can help keep things DRY and organized, but if you find it easier to see everything in one (potentially large) Form Object instead of having the process divided up between specialized components, that’s completely valid, too. It’s all about what type of composition feels best to you and your team.
+
+h2. Testing
+No matter how you compose your Form Objects, testing is made simpler by extracting it out of the application stack. All you have to do is compose an object composed of the form data you want to test, and send it through. It’s a good practice to make sure you test the error handling, too, to make sure that all applicable errors are sent back to the application for messaging to the user.
+
+<pre><code>
+var _ = require('underscore');
+var expect = require('chai').expect;
+var chaiAsPromised = require('chai-as-promised');
+chai.use(chaiAsPromised);
+ 
+ 
+var NewStudentForm = require('./NewStudentForm');
+ 
+describe('NewStudentForm', function(){
+ 
+  describe('Passing Data', function(){  
+    var formData = {
+      firstName: 'John',
+      lastName: 'Smith',
+      gender: 'm'
+    };
+ 
+    before(function(){
+      var newStudentForm = new NewStudentForm( formData ).process();
+    });
+ 
+    it('persists the data', function(){
+      // check database for persisted documents
+    });
+ 
+    it('resolves the promise', function(){
+      expect( newStudentForm ).to.eventually.be.fulfilled;
+    });
+    
+  });
+ 
+  describe('Failing Data', function(){  
+    var formData = {
+      firstName: null,
+      lastName: 'Smith',
+      gender: 'm'
+    };
+ 
+    before(function(){
+      var newStudentForm = new NewStudentForm( formData ).process();
+    });
+ 
+    it('does not persist the data', function(){
+      // check database for absence of persisted data
+    });
+ 
+    it('rejects the promise', function(){
+      expect( newStudentForm ).to.eventually.be.rejected;
+    });
+    
+  });
+  
+});
+
+</code></pre>
+In the next post, we’ll take a look at Query Objects, giving us a really expressive and clean way of either retrieving records from the database or filtering down a collection.
