@@ -42,7 +42,7 @@ Service Objects should be invoked, perform their immediate operations (whether s
 서비스 객체는 호출된 후 즉각적으로 작업을 수행하고(동기적이던 비동기적이던) 종료해야 한다.
 
 
-h2. Example
+h3. Example
 
 A program written for a teacher to grade their students has an end-of-year process which determines whether or not the student passed.
 
@@ -98,11 +98,12 @@ For example, if an email needs to be sent to the parent if the student is not pa
 
 예를 들면, 학생이 통과하지 못했을 경우, 그의 부모님에게 이메일을 전송해야할 필요가 있다. 우리는 새로운 메소드를 추가하거나, 아니면 더 나은 방법으로 다른 서비스 객체를 사용하여 객체의 작업 흐름에 손쉽게 추가 할 수 있다.
 
-h3. Testing
+h2. Testing
+테스트
 
 Even if the action grows in complexity, the test suite can still stay focused on this single operation, preventing large test files and cumbersome environment preparation.
 
-작업의 복잡성이 커질 경우에도, 테스트 스위트는 여전히 단일 작업에 초점을 맞춰 머무를 수 있고, 큰 테스트 파일이나 번거로운 환경 준비를 예방 할 수 있다.
+작업의 복잡성이 커질 경우에도, 테스트 스위트(역주. 여러 개의 테스트를 묶은 그룹)는 여전히 단일 작업에 초점을 맞춰 머무를 수 있고, 큰 테스트 파일이나 번거로운 환경 준비를 예방 할 수 있다.
 
 <pre><code>
 var expect = require('chai').expect;
@@ -173,7 +174,12 @@ describe('DetermineStudentPassingStatus', function(){
 </code></pre>
 
 
-Service Objects can be an extremely valuable tool in cleaning up and refactoring your code. Isolating actions keeps logic clean, orderly, easy to test, and ultimately leads to a more maintainable code base.
+Service Objects can be an extremely valuable tool in cleaning up and refactoring your code. 
+ 
+서비스 객체는 코드를 깔끔히 하고 리팩토링 하는 데 매우 유용한 도구가 될 수 있다.
+
+Isolating actions keeps logic clean, orderly, easy to test, and ultimately leads to a more maintainable code base.
+
 
 In the next post, we’ll take a look at Form Objects, which can make form validation and persistence easy and context-specific.
 
