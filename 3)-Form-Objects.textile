@@ -37,13 +37,19 @@ h5. Provide success or error feedback to the user
 
 Placing model validations on the Form Object instead of on a centralized model is perhaps counter-intuitive, since you may have to repeat these validations across multiple Form Objects that affect the same model. 
 
-모델 검증에 중앙 집중식 모델 대신에 폼 객체를 배치한다면, 이러한 유효성 검사를 동일한 모델에 영향을 끼치는 여러 폼 객체에서  반복해야 할 수 있기 때문에 아마 반-직관적일 것이다.???
+중앙 집중식 모델 대신에 폼 객체를 모델 검증에 배치한다면, 이러한 유효성 검사를 같은 모델에 영향을 끼치는 여러 폼 객체에서  반복해야 할 수 있기 때문에 반-직관적일 지도 모른다.
 
 One question to ask is: where do you want the guards placed in the life-cycle of a form submission? 
 
+여기서 한 가지 물음은, 양식 제출의 라이프 사이클 중 어디에 검증을 배치할 것인가?
+
 Personally, I favor keeping validations closer to the form than the database, so we can provide quicker feedback.
 
+개인적으론, 검증을 데이터베이스보단 폼(양식) 가까이에 두는 것을 선호하는데 이렇게 하면 빠른 피드백을 제공할 수 있게 된다.
+
 It also feels more semantic that the validations should be just on the other side of the submit click instead of deep in a model definition. 
+
+검증은 모델 정의에 깊게 있는 것 보다 폼 전송 클릭의 반대편에 있어야 한다는 것이 더 의미론 적으로 느껴질 것이다. 
 
 This also gives you fine-tuned control over the validations in their specific context and not guard against all scenarios on the model.
 
