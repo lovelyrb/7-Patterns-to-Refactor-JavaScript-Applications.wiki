@@ -143,7 +143,10 @@ NewStudentForm.prototype = _.extend( NewStudentForm.prototype, {
 });
 </code></pre>
 
+
 This form gives us a short, expressive API for executing this form in our main application components, like in a controller or a client-side view:
+
+이 폼은 우리에게 컨트롤러나 클라이언트 측의 뷰와 같이,  메인 어플리케이션 컴포넌트에서 폼을 실행하기 위한 짧고, 표현적인 API를 제공한다.
 
 <pre><code>
 new NewStudentForm( formData ).process()
