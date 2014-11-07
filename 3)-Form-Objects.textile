@@ -81,7 +81,13 @@ Let’s take a look at two examples, one demonstrating a full Form Object that c
 
 h2. Example
 
-Let’s imagine a teacher is registering new students for the school year. The application can hand the form data off to the Form Object for handling all aspects of its processing flow:
+Let’s imagine a teacher is registering new students for the school year. 
+
+학년에 새로운 학생을 추가하는 교사를 생각해보자.
+
+The application can hand the form data off to the Form Object for handling all aspects of its processing flow:
+
+어플리케이션은 그 처리 흐름의 모든 측면을 다루기 위해 폼 데이터를 폼 객체로부터 가져온다.
 
 <pre><code>
 var _ = require('underscore');
