@@ -49,17 +49,27 @@ Personally, I favor keeping validations closer to the form than the database, so
 
 It also feels more semantic that the validations should be just on the other side of the submit click instead of deep in a model definition. 
 
-검증은 모델 정의에 깊게 있는 것 보다 폼 전송 클릭의 반대편에 있어야 한다는 것이 더 의미론 적으로 느껴질 것이다. 
+검증은 모델 정의에 깊게 있는 것 보다 폼 전송 클릭의 다른 쪽 에 있어야 한다는 것이 더 의미론 적으로 느껴질 것이다. 
 
 This also gives you fine-tuned control over the validations in their specific context and not guard against all scenarios on the model.
 
+또한 이런 방법은 특정 상황에서 검증을 통해 미세 조정 제어 제공하고 모델에 대한 모든 시나리오를 대비하지 않는다. 
 
 
 
 
-In fact, if we think about it on a higher level, we are in a way off-loading the concept of a “Model” to the Form Objects and treating our “Model” objects like Data Access Objects, or DAOs. If this is to be true, there has to be a bond of trust between the Model and the Form Object that what is being sent to the model is pure. From an application architecture standpoint, this can be a really nice design pattern.
+
+In fact, if we think about it on a higher level, we are in a way off-loading the concept of a “Model” to the Form Objects and treating our “Model” objects like Data Access Objects, or DAOs. 
+
+사실, 좀 더 높은 수준에서 생각해 본다면, 폼 객체의 "모델"의 개념을 way off-loading하고 있고, "모델"객체를 데이터 엑세스 객체나 DAO처럼 취급하고 있다.
+
+If this is to be true, there has to be a bond of trust between the Model and the Form Object that what is being sent to the model is pure. 
+
+From an application architecture standpoint, this can be a really nice design pattern.
 
 Let’s take a look at two examples, one demonstrating a full Form Object that covers all form operations and one that is a Validation Object that can be sequenced with other components.
+
+
 
 h2. Example
 
