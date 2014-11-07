@@ -61,15 +61,23 @@ This also gives you fine-tuned control over the validations in their specific co
 
 In fact, if we think about it on a higher level, we are in a way off-loading the concept of a “Model” to the Form Objects and treating our “Model” objects like Data Access Objects, or DAOs. 
 
-사실, 좀 더 높은 수준에서 생각해 본다면, 폼 객체의 "모델"의 개념을 way off-loading하고 있고, "모델"객체를 데이터 엑세스 객체나 DAO처럼 취급하고 있다.
+사실, 좀 더 고차원적으로 생각한다면, "모델"의 개념을 폼 객체로 오프로딩하고, "모델"객체는 데이터 엑세스 객체나 DAO처럼 다루고 있다.
 
 If this is to be true, there has to be a bond of trust between the Model and the Form Object that what is being sent to the model is pure. 
 
+만약 이게 사실이 되려면 모델과 폼 객체 사이에는 모델로 전달될 것이 온전하다는(순수한 데이터?) 신뢰의 결합이 있어야 한다.
+
 From an application architecture standpoint, this can be a really nice design pattern.
+
+Form은 구조적 관점에서 정말 좋은 디자인 패턴이 될 수 있다.
+
+
+
+
 
 Let’s take a look at two examples, one demonstrating a full Form Object that covers all form operations and one that is a Validation Object that can be sequenced with other components.
 
-
+다음 두 가지의 예제를 살펴보자, 하나는 전체 폼 객체가 모든 폼 동작들을 커버해서 검증하고, 다른 하나는 다른 컴포넌트들과 병렬될 수 있는 검증 객체가 있다. 
 
 h2. Example
 
