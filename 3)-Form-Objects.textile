@@ -229,7 +229,7 @@ NewStudentFormValidator.prototype = _.extend( NewStudentFormValidator.prototype,
 
 This approach is nice because we can start to favor flexible composition over large, monolithic objects.
 
-이건 좋은 방법인데 왜냐하면 크고 획일적인(모노리틱한) 객체를 선호하는 유연한 구성을 시작할 수 있다.
+이러한 방법은 좋은 방법인데 왜냐하면 크고 획일적인(모노리틱한) 객체를 선호하는 유연한 구성을 시작할 수 있다.
 
 <pre><code>
 // Client-side
@@ -267,7 +267,15 @@ new NewStudentFormValidator( formData ).validate()
   });
 </code></pre>
 
-You see how we defined the Validator Object once and can use it in each entry point to the database, guarding it consistently across all fronts. This approach can help keep things DRY and organized, but if you find it easier to see everything in one (potentially large) Form Object instead of having the process divided up between specialized components, that’s completely valid, too. It’s all about what type of composition feels best to you and your team.
+You see how we defined the Validator Object once and can use it in each entry point to the database, guarding it consistently across all fronts. 
+
+어떻게 검증 객체를 한번 정의하고 모든 측면에서 지속적으로 감시하면서 각각의 엔트리 포인트에서 데이터베이스로 사용하는지 보았을 것이다.  
+
+This approach can help keep things DRY and organized, but if you find it easier to see everything in one (potentially large) Form Object instead of having the process divided up between specialized components, that’s completely valid, too. 
+
+이 방법은 드라이하고 잘 정리되게 유지하는지 도움을 줄 것이다.
+
+It’s all about what type of composition feels best to you and your team.
 
 h2. Testing
 
