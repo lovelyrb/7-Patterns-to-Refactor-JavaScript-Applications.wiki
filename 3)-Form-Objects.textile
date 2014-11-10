@@ -158,9 +158,29 @@ new NewStudentForm( formData ).process()
   });
 </code></pre>
 
-One of the awesome things about Form Objects in the JavaScript environment is their potential for reuse. We may want to validate the form on the client-side before it is ever sent up to the server for processing, but we wouldn’t want to only validate on the client since a user can manipulate those validations, so we also want to have it guard on the server. We may also want to guard against an API call, too.
+One of the awesome things about Form Objects in the JavaScript environment is their potential for reuse.
 
-If we think creatively about the composition of Form Objects, we can create a consistent API on all sides of the application. For example, if instead of a Form Object that encompasses all aspects of form processing, we create a Validation Object that only guards form values, we can use it to compose consistent, expressive and context-specific process flows:
+자바스크립트 환경에서 폼 객체에 대한 굉장한 것은 재사용에 대한 잠재력이다.
+
+We may want to validate the form on the client-side before it is ever sent up to the server for processing, but we wouldn’t want to only validate on the client since a user can manipulate those validations, so we also want to have it guard on the server. 
+
+우리는 처리를 위해 서버로 보내기 전에 클라이언트의 form을 검증하길 원할 것이다. 하지만 사용자가 검증을 조작할 수 있기에 클라이언트 측에서만 검증하는 것을 원하지도 않는다. 따라서 서버에서도 감시하길 원한다.
+
+We may also want to guard against an API call, too.
+
+또한 API 호출도 방지하길 원할 것이다.
+
+
+
+
+If we think creatively about the composition of Form Objects, we can create a consistent API on all sides of the application. 
+
+폼 객체의 구성에 대해 창의적으로 생각해본다면, 어플리케이션의 모든 측면에서 일관된 API를 만들 수 있다.
+
+For example, if instead of a Form Object that encompasses all aspects of form processing, we create a Validation Object that only guards form values, we can use it to compose consistent, expressive and context-specific process flows:
+
+예를 들면, 만약 폼 처리의 모든 측면을 포괄하는 폼 객체 대신에, 폼의 값들만 감시하는 검증 객체를 만들면, 일관성 있는 구성과 표현적이면서 특정 문맥의 프로세스 흐름에 따라 사용할 수 있다.
+
 
 <pre><code>
 var _ = require('underscore');
@@ -208,6 +228,8 @@ NewStudentFormValidator.prototype = _.extend( NewStudentFormValidator.prototype,
 </code></pre>
 
 This approach is nice because we can start to favor flexible composition over large, monolithic objects.
+
+이건 좋은 방법인데 왜냐하면 크고 획일적인(모노리틱한) 객체를 선호하는 유연한 구성을 시작할 수 있다.
 
 <pre><code>
 // Client-side
