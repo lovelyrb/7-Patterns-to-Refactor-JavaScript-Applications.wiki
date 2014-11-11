@@ -273,8 +273,6 @@ You see how we defined the Validator Object once and can use it in each entry po
 
 This approach can help keep things DRY and organized, but if you find it easier to see everything in one (potentially large) Form Object instead of having the process divided up between specialized components, that’s completely valid, too. 
 
-이 방법은 드라이하고 잘 정리되게 유지하는지 도움을 줄 것이다.
-
 It’s all about what type of composition feels best to you and your team.
 
 h2. Testing
