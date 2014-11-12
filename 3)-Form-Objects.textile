@@ -273,11 +273,13 @@ You see how we defined the Validator Object once and can use it in each entry po
 
 This approach can help keep things DRY and organized, but if you find it easier to see everything in one (potentially large) Form Object instead of having the process divided up between specialized components, that’s completely valid, too. 
 
+이 방법은 드라이하면서 잘 정렬되게 유지할 수 있게 하지만, 만약 방법을 찾는다면
+
 It’s all about what type of composition feels best to you and your team.
 
 h2. Testing
 
-No matter how you compose your Form Objects, testing is made simpler by extracting it out of the application stack. All you have to do is compose an object composed of the form data you want to test, and send it through. It’s a good practice to make sure you test the error handling, too, to make sure that all applicable errors are sent back to the application for messaging to the user.
+No matter how you compose your Form Objects, testing is made simpler by extracting it out of the application stack. All you have to do is compose an object composed of the form data you want to test, and send it through. It’s a good practice to make sure you test the error handling, too, to make sure that all applicable errors are sent back to the a pplication for messaging to the user.
 
 <pre><code>
 var _ = require('underscore');
