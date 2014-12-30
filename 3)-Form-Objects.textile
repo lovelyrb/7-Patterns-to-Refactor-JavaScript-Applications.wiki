@@ -6,13 +6,12 @@ Form은 종종 복잡한 로직이 적용되어 있다.
 
 In general, the logic breaks down into the following categories: validation, persistence or other operations, and feedback.
 
-일반적으로, 로직은 다음과 같은 분야로 나누어진다 : '유효성', '지속성' 또는 '다른 연산', 그리고 '피드백'
+일반적으로, 로직은 다음과 같은 분야로 나누어진다 : '유효성', '지속성' 혹은 '다른 연산', 그리고 '피드백'
 
 
 A Form Object can encapsulate all associated logic into a single object, keeping it focused, isolated, and easy to test.
 
-Form 객체는 모든 관련 로직을 하나의 객체로 캡슐화 할 수 있는데, 그것을 유지하는 것은 분리와 쉬운 테스트다.
-
+Form 객체는 포커스를 유지하고, 분리하며, 테스트를 쉽게 하는 것과 같은 모든 관련 로직을 하나의 객체로 캡슐화 할 수 있다.
 
 
 
@@ -20,11 +19,11 @@ Form 객체는 모든 관련 로직을 하나의 객체로 캡슐화 할 수 있
 
 You may have a sign up form that creates an account, so an associated Form Object could handle the following logic:
 
-계정을 만드는 등록 폼을 만든다면, 관련된 폼 객체는 다음 로직에 따라 처리 될 것이다.
+만약 계정을 만드는  등록 폼이 있다면, 관련된 폼 객체는 다음 로직에 따라 처리 될 것이다.
 
 
 h5. Make sure all fields that are required are present
-반드시 필요한 모든 필드들이 존재하고 있는지 확인한다.
+필요한 모든 필드들이 존재하는지 확인한다.
 
 h5. Make sure all values are valid
 모든 값이 유효한지 확인한다.
@@ -37,7 +36,7 @@ h5. Provide success or error feedback to the user
 
 Placing model validations on the Form Object instead of on a centralized model is perhaps counter-intuitive, since you may have to repeat these validations across multiple Form Objects that affect the same model. 
 
-중앙 집중식 모델 대신에 폼 객체를 모델 검증에 배치한다면, 이러한 유효성 검사를 같은 모델에 영향을 끼치는 여러 폼 객체에서  반복해야 할 수 있기 때문에 반-직관적일 지도 모른다.
+ 중앙 집중식 모델 대신 폼 객체에 모델 검증을 배치한다면, 동일한 모델에 영향을 미치는 여러 폼 객체에서 이러한 유효성 검사를  반복해야 할 수 있기 때문에 반-직관적일 지도 모른다.
 
 One question to ask is: where do you want the guards placed in the life-cycle of a form submission? 
 
@@ -69,7 +68,7 @@ If this is to be true, there has to be a bond of trust between the Model and the
 
 From an application architecture standpoint, this can be a really nice design pattern.
 
-Form은 구조적 관점에서 정말 좋은 디자인 패턴이 될 수 있다.
+Form은 어플리케이션의 구조적 관점에서 정말 좋은 디자인 패턴이 될 수 있다.
 
 
 
