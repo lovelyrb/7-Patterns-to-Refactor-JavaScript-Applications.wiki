@@ -145,7 +145,7 @@ NewStudentForm.prototype = _.extend( NewStudentForm.prototype, {
 
 This form gives us a short, expressive API for executing this form in our main application components, like in a controller or a client-side view:
 
-이 폼은 우리에게 컨트롤러나 클라이언트 측의 뷰와 같이,  메인 어플리케이션 컴포넌트에서 폼을 실행하기 위한 짧고, 표현적인 API를 제공한다.
+이 폼은 우리에게 컨트롤러나 클라이언트의 뷰와 같이,  메인 어플리케이션 컴포넌트에서 폼을 실행하기 위한 짧고, 표현적인 API를 제공한다.
 
 <pre><code>
 new NewStudentForm( formData ).process()
@@ -159,7 +159,7 @@ new NewStudentForm( formData ).process()
 
 One of the awesome things about Form Objects in the JavaScript environment is their potential for reuse.
 
-자바스크립트 환경에서 폼 객체에 대한 굉장한 것은 재사용에 대한 잠재력이다.
+자바스크립트 환경에서 폼 객체의 매력은  재사용에 대한 잠재력이다.
 
 We may want to validate the form on the client-side before it is ever sent up to the server for processing, but we wouldn’t want to only validate on the client since a user can manipulate those validations, so we also want to have it guard on the server. 
 
@@ -178,7 +178,7 @@ If we think creatively about the composition of Form Objects, we can create a co
 
 For example, if instead of a Form Object that encompasses all aspects of form processing, we create a Validation Object that only guards form values, we can use it to compose consistent, expressive and context-specific process flows:
 
-예를 들면, 만약 폼 처리의 모든 측면을 포괄하는 폼 객체 대신에, 폼의 값들만 감시하는 검증 객체를 만들면, 일관성 있는 구성과 표현적이면서 특정 문맥의 프로세스 흐름에 따라 사용할 수 있다.
+예를 들어, 만약 폼 처리의 모든 측면을 포괄하는 폼 객체 대신에, 폼의 값들만 감시하는 검증 객체를 만들면, 표현과 상황 별 처리 흐름에 따라 일관된 구성으로 사용할 수 있다.
 
 
 <pre><code>
@@ -228,7 +228,7 @@ NewStudentFormValidator.prototype = _.extend( NewStudentFormValidator.prototype,
 
 This approach is nice because we can start to favor flexible composition over large, monolithic objects.
 
-이러한 방법은 좋은 방법인데 왜냐하면 크고 획일적인(모노리틱한) 객체를 선호하는 유연한 구성을 시작할 수 있다.
+이러한 방법은 크고 획일적인 객체를 선호하는 유연한 구성을 시작할 수 있게 하는 멋진 방법이다.
 
 <pre><code>
 // Client-side
@@ -268,7 +268,7 @@ new NewStudentFormValidator( formData ).validate()
 
 You see how we defined the Validator Object once and can use it in each entry point to the database, guarding it consistently across all fronts. 
 
-어떻게 검증 객체를 한번 정의하고 모든 측면에서 지속적으로 감시하면서 각각의 엔트리 포인트에서 데이터베이스로 사용하는지 보았을 것이다.  
+어떻게 검증 객체를 한번만 정의하고 모든 측면에서 지속적으로 감시하면서 각각의 엔트리 포인트부터 데이터베이스로 사용하는지 보았을 것이다.  
 
 This approach can help keep things DRY and organized, but if you find it easier to see everything in one (potentially large) Form Object instead of having the process divided up between specialized components, that’s completely valid, too. 
 
