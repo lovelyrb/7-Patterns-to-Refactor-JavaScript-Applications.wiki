@@ -40,7 +40,7 @@ Placing model validations on the Form Object instead of on a centralized model i
 
 One question to ask is: where do you want the guards placed in the life-cycle of a form submission? 
 
-여기서 한 가지 물음이 있다면: 양식 제출의 라이프 사이클 중 어디에 검증을 배치할 것인가?
+여기서 한 가지 물음이 있다: 양식 제출의 라이프 사이클 중 어디에 검증을 배치할 것인가?
 
 Personally, I favor keeping validations closer to the form than the database, so we can provide quicker feedback.
 
