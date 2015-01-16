@@ -1,7 +1,7 @@
 h1. Query Objects
 
 Database queries, even simple ones, can be both repetitive and hard to read and comprehend. 
-데이터베이스 쿼리, 심지어 간단한 것이라도,  열심히 읽고 충분히 이해하는 것을 과정을 반복 할 수 있다.
+심지어 간단한 것이라도, 데이터베이스 쿼리는 열심히 읽고 충분히 이해하는 과정을 반복 할 수 있다.
 
 With more complex queries, especially ones that embed data from multiple collections or tables, this process can get messy to write and even messier to maintain.
 특히 여러 컬렉션이나 테이블에 포함되어있는 데이터와 같이 더 복잡한 쿼리들이라면,  이 과정은  쓰기에 지저분하고, 심지어 유지 보수 하기엔 더 엉망일 것 이다.
