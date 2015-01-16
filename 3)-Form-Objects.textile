@@ -353,4 +353,4 @@ describe('NewStudentForm', function(){
 </code></pre>
 In the next post, we’ll take a look at Query Objects, giving us a really expressive and clean way of either retrieving records from the database or filtering down a collection.
 
-다음 포스팅에서는 쿼리 객체에 대해 살펴보고 정말 인상적이고 깔끔한 방법을 제공하는 쿼리객체에 대해 살펴보겠다.
+다음 포스팅에서는 데이터 베이스에서 레코드를 검색하거나 컬렉션을 필터링 할 수 있는 정말 인상적이고 깔끔한 방법을 제공하는 쿼리 객체에 대해 살펴보겠다.
