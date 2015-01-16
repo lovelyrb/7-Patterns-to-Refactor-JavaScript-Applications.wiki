@@ -1,10 +1,20 @@
 h1. Query Objects
-Database queries, even simple ones, can be both repetitive and hard to read and comprehend. With more complex queries, especially ones that embed data from multiple collections or tables, this process can get messy to write and even messier to maintain.
+
+Database queries, even simple ones, can be both repetitive and hard to read and comprehend. 
+데이터베이스 쿼리, 심지어 간단한 것이라도,  열심히 읽고 충분히 이해하는 것을 과정을 반복 할 수 있다.
+
+With more complex queries, especially ones that embed data from multiple collections or tables, this process can get messy to write and even messier to maintain.
+특히 여러 컬렉션이나 테이블에 포함되어있는 데이터와 같이 더 복잡한 쿼리들이라면,  이 과정은  쓰기에 지저분하고, 심지어 유지 보수 하기엔 더 엉망일 것 이다.
 
 Query objects provide a nice tool for extracting query logic and associated operations into a contained module, pulling the logic out into a more maintainable and readable structure, while also providing a very readable API where the query object is used.
+쿼리 객체는 쿼리 로직을 추출하고, 관련된 연산을 모듈에 합치고,  더 유지 보수하기 좋고 읽기 편한 구조로 로직을 끌어 당기고, 또한 쿼리 객체가 쓰이는 곳에 읽기 좋은 API를 제공하는 등의 좋은 도구를 제공한다.
 
-Example
-Let’s imagine an API endpoint that returns a JSON representation of all students that are currently passing. Without using Query Objects, we might have a function in an API controller method or a Service Object that could look like this (note the user of DetermineStudentPassingStatus, the example from the Service Objects post):
+h2. Example
+Let’s imagine an API endpoint that returns a JSON representation of all students that are currently passing. 
+자, 이제 현재 패스한 모든 학생들을 표현하는 JSON을 리턴하는 API의 엔드포인트를 상상해보자.
+
+Without using Query Objects, we might have a function in an API controller method or a Service Object that could look like this (note the user of DetermineStudentPassingStatus, the example from the Service Objects post):
+쿼리 객체를 사용하지 않는다면, API를 컨트롤 메소드나 이와 같이 보이는 서비스 객체를( DetermineStudentPassingStatus의 사용자는 서비스 객체 포스트의 예이다.) 가진 함수를 가질 것이다.
 
 <pre><code>
 // expecting all collection variables to be defined 
@@ -47,7 +57,9 @@ var getCurrentlyPassingStudents = function() {
   return token.promise;
 };
 </code></pre>
-Not only are we entering into some deep layers of callback hell, we’ve also written some code that is very difficult to read. We can create a much more expressive module if we use a Query Object.
+Not only are we entering into some deep layers of callback hell, we’ve also written some code that is very difficult to read. 
+
+We can create a much more expressive module if we use a Query Object.
 
 
 <pre><code>
@@ -120,7 +132,9 @@ CurrentlyPassingStudentsQuery.prototype = _.extend( CurrentlyPassingStudentsQuer
 </code></pre>
 
 
-Encapsulating all associated operations for this query feels more organized and gives you an expressive API to integrate into your application. For example, in an Express controller method:
+Encapsulating all associated operations for this query feels more organized and gives you an expressive API to integrate into your application. 
+
+For example, in an Express controller method:
 
 
 <pre><code>
@@ -139,12 +153,19 @@ var currentlyPassingStudents = function( req, res ) {
 </code></pre>
 
 
-The data being returned to this API call will be raw, unformatted data directly from the data store, which is almost never what you want. For this example, the Query Object can be paired well with a View Object (covered next in this series), which provides a place for data transformations to prepare the data for presentation.
+The data being returned to this API call will be raw, unformatted data directly from the data store, which is almost never what you want.
 
-Another thing worth mentioning is that this pattern opens up some very interesting opportunities for composition. For example, there may be many places where you want to find all assignments for a given set of students, so we could extract that process into a separate Query Object and use it in the #fetchAssignmentsForCurrentStudents method.
+For this example, the Query Object can be paired well with a View Object (covered next in this series), which provides a place for data transformations to prepare the data for presentation.
 
-Testing
-Constructing Query Objects outside of the context in which they are used makes testing supremely simple. If you’re using a testing database, it’s all a matter of populating the necessary data to provide meaningful query results, running the Query Object, and then making sure the results are accurate.
+Another thing worth mentioning is that this pattern opens up some very interesting opportunities for composition. 
+
+For example, there may be many places where you want to find all assignments for a given set of students, so we could extract that process into a separate Query Object and use it in the #fetchAssignmentsForCurrentStudents method.
+
+
+h2. Testing
+Constructing Query Objects outside of the context in which they are used makes testing supremely simple. 
+
+If you’re using a testing database, it’s all a matter of populating the necessary data to provide meaningful query results, running the Query Object, and then making sure the results are accurate.
 
 <pre><code>
 var expect = require('chai').expect;
