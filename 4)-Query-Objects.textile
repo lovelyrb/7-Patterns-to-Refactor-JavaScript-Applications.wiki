@@ -63,7 +63,7 @@ Not only are we entering into some deep layers of callback hell, we’ve also wr
 우리는 콜백 지옥의 일부 깊은 층에 빠진 것 뿐만 아니라, 매우 읽기 힘든 코드를 작성할 수 밖에 없다.
 
 We can create a much more expressive module if we use a Query Object.
-만약, 쿼리 객체를 사용한다면 보다 더 표현적인 모듈을 만들 수 있다.
+만약, 쿼리 객체를 사용한다면 보다 더욱 표현적인 모듈을 만들 수 있다.
 
 <pre><code>
 var _ = require('underscore');
@@ -137,7 +137,7 @@ CurrentlyPassingStudentsQuery.prototype = _.extend( CurrentlyPassingStudentsQuer
 
 Encapsulating all associated operations for this query feels more organized and gives you an expressive API to integrate into your application. 
 
-이 쿼리와 관련된 모든 연산을 캡슐화하는 것이 더 조직적으로 느껴지고, 어플리케이션에 통합될 표현적인 API를 제공해준다.
+쿼리와 관련된 모든 연산들을 캡슐화하는 것이 더 조직적으로 느껴지며, 어플리케이션에 통합될 표현적인 API를 제공해준다.
 
 For example, in an Express controller method:
 Express 컨트롤러 메소드의 예를 보자:
@@ -158,13 +158,21 @@ var currentlyPassingStudents = function( req, res ) {
 </code></pre>
 
 
-The data being returned to this API call will be raw, unformatted data directly from the data store, which is almost never what you want.
+The data returned to this API call will be raw, unformatted data directly from the data store, which is almost never what you want.
+
+이 API의 호출에 반환 된 데이터는 당신이 절대 원할 리 없는 데이터 저장소에서 직접 가져온 원시 데이터 일 것 이다, 
 
 For this example, the Query Object can be paired well with a View Object (covered next in this series), which provides a place for data transformations to prepare the data for presentation.
 
+이 예제를 통해, 쿼리 객체는 프리젠테이션을 위한 데이터 변환 장소를 제공하는 뷰 객체와 쌍을 이룰 수 있다.(관련된 내용은 다음 포스트에서 설명한다.)
+
 Another thing worth mentioning is that this pattern opens up some very interesting opportunities for composition. 
 
+또 하나의 언급할 가치가 있는 것은, 이 패턴은 구성(컴포지션)에 흥미로운 기회를 제공한다는 것이다.
+
 For example, there may be many places where you want to find all assignments for a given set of students, so we could extract that process into a separate Query Object and use it in the #fetchAssignmentsForCurrentStudents method.
+
+예를 들어, 모든 규약을 찾고 싶을 때 많은 장소가 있을 것이다.
 
 
 h2. Testing
