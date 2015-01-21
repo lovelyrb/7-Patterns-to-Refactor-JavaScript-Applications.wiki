@@ -172,13 +172,19 @@ Another thing worth mentioning is that this pattern opens up some very interesti
 
 For example, there may be many places where you want to find all assignments for a given set of students, so we could extract that process into a separate Query Object and use it in the #fetchAssignmentsForCurrentStudents method.
 
-예를 들어, 모든 규약을 찾고 싶을 때 많은 장소가 있을 것이다.
+예를 들어, 학생들에 주어진 모든 과제를 찾고 싶을 많은 곳들이 있을 것이다. 따라서 우리는 별도의 쿼리 객체에 해당 프로세스를 추출하고 #fetchAssignmentsForCurrentStudents 메소드에서 사용할 수 있다.
 
 
 h2. Testing
+
 Constructing Query Objects outside of the context in which they are used makes testing supremely simple. 
 
+문맥 밖에서 쿼리 객체를 작성하는 것은 테스트를 굉장히 간단하게 할 수 있게 한다.
+
+
 If you’re using a testing database, it’s all a matter of populating the necessary data to provide meaningful query results, running the Query Object, and then making sure the results are accurate.
+
+만약 테스팅 데이터베이스를 사용한다면, 
 
 <pre><code>
 var expect = require('chai').expect;
