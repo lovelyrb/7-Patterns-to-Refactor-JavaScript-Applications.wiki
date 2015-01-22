@@ -1,4 +1,6 @@
 h1. View Objects
+
+
 When a model has associated logic or attributes that are used exclusively for surfacing a representation of the model — as HTML in a standard website or as JSON from an API endpoint — a best practice is to avoid storing those calculations or values directly on the model. Storing view-specific attributes on the model can create confusion about what is “truth” (stored in the database) and what is purely representational. View Objects act as a kind of adapter between the truth and the representation of the truth.
 
 For example, the truth of an imagined inventory item is that the priceattribute stored in the database is 599 cents, but the representation for the product page may be a mutation of the truth, such as $5.99. It would be inappropriate to store the representational data as a secondary price attribute on the model. It would be even worse to inject the formatting logic into the template.
