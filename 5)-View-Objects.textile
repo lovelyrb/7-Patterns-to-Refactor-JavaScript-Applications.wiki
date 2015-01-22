@@ -14,7 +14,7 @@ View Objects act as a kind of adapter between the truth and the representation o
 
 
 For example, the truth of an imagined inventory item is that the priceattribute stored in the database is 599 cents, but the representation for the product page may be a mutation of the truth, such as $5.99. 
-
+예를 들면, 
 
 It would be inappropriate to store the representational data as a secondary price attribute on the model. 
 
