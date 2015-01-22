@@ -184,7 +184,7 @@ Constructing Query Objects outside of the context in which they are used makes t
 
 If you’re using a testing database, it’s all a matter of populating the necessary data to provide meaningful query results, running the Query Object, and then making sure the results are accurate.
 
-만약 테스팅 데이터베이스를 사용한다면, 
+만약 테스팅 데이터베이스를 사용한다면, 의미있는 쿼리 결과를 제공하기 위해 필요한 데이터를 채우는 모든 문제이다.
 
 <pre><code>
 var expect = require('chai').expect;
