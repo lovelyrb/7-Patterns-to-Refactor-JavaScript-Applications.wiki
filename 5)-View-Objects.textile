@@ -39,6 +39,8 @@ This approach creates a nice home for our presentation-specific logic and attrib
 
 I also want to mention that there is some conflict about what to call this pattern. Helmkamp addresses this in his post, and it’s a common topic of discussion here at Crush & Lovely. 
 
+또한 언급하고 싶은 것은 몇 
+가지의 충돌이 있다는 것이다.
 
 The term “View Objects” is not the preferred term amongst our engineers, primarily because this name obfuscates the versatility of the pattern, since “view” is the most common term for HTML. 
 
