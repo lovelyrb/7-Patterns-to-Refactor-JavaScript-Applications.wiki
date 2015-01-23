@@ -10,21 +10,29 @@ Storing view-specific attributes on the model can create confusion about what is
 뷰에 한정된 속성들을 모델에 저장하는 것은 무엇이 "진짜"인지(데이터베이스에 저장된) 그리고 순수하게 나타내고자 하는게 뭔지 혼란을 일으킨다.
 
 View Objects act as a kind of adapter between the truth and the representation of the truth.
+
 뷰 객체는 실제 값과 표현되는 값 사이의 어댑터처럼 동작한다.
 
 
 For example, the truth of an imagined inventory item is that the priceattribute stored in the database is 599 cents, but the representation for the product page may be a mutation of the truth, such as $5.99. 
-예를 들면, 
+
+예를 들면, 상상 속 저장소의 아이템의 실제 값은 데이터 베이스에 저장된 가격 속성 599센트이지만, 상품 페이지에 대한 표현은 $5.99 같이 실제 값을 변환한 값이 될 것이다.
 
 It would be inappropriate to store the representational data as a secondary price attribute on the model. 
 
+모델의 보조 가격 속성으로서 표현된 데이터를 저장하기에 부적절할 것이다.
 
 It would be even worse to inject the formatting logic into the template.
 
+템플릿에 변환 로직을 삽입하는 것은 더 악화될 것이다.
+
 What View Objects do is “dress up” the data, by way of transforming, adding or removing data properties, returning a new object for use in the presentation layer. 
 
+뷰 객체가 하는 일은 데이터를 "드레스업"하고, 변환이란 방법으로, 데이터 속성을 추가하거나 삭제하고, 표현 계층에서 쓰일 새로운 객체를 반환하는 것이다.
 
 This approach creates a nice home for our presentation-specific logic and attributes, keeping it removed from the model truth.
+
+이러한 방법은 우리의 모델의 실제 값에서 지워질 상세한 표현 로직과 속성을 위한 좋은 집을 만들어 낸다.
 
 
 
@@ -39,6 +47,9 @@ This pattern can be used for an API response, for passing data into a third-part
 
 
 “Presenter” is the favored term at Crush, primarily because it aptly describes the function of the pattern: the data is presented for use in a response, regardless of what form the response comes in.
+
+
+
 
 
 
