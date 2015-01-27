@@ -37,20 +37,22 @@ This approach creates a nice home for our presentation-specific logic and attrib
 
 
 
-I also want to mention that there is some conflict about what to call this pattern. Helmkamp addresses this in his post, and it’s a common topic of discussion here at Crush & Lovely. 
 
-또한 언급하고 싶은 것은 몇 
-가지의 충돌이 있다는 것이다.
+I also want to mention that there is some conflict about what to call this pattern. 
+또한 언급하고 싶은 것은 이 패턴을 뭐라고 부를 지에 대한 몇 가지의 충돌이 있다는 것이다.
+
+Helmkamp addresses this in his post, and it’s a common topic of discussion here at Crush & Lovely. 
+Helmkamp도 자신의 포스팅에서 이러한 문제를 고심한 적이 있고, 이 곳 [Crush & Lovely]에서도 자주 거론되는 주제다.
 
 The term “View Objects” is not the preferred term amongst our engineers, primarily because this name obfuscates the versatility of the pattern, since “view” is the most common term for HTML. 
-
+"뷰"는 HTML에 대한 가장 일반적인 용어로 쓰이면서, 주로 "뷰 객체"라는 이름이 이 패턴의 다양성을 흐리게 만들었기에 "뷰 객체"라는 단어는 엔지니어들 사이에서 선호하지 않는 용어다.  
 
 This pattern can be used for an API response, for passing data into a third-party service, or for any other reason. 
-
+이 패턴은 데이터를 제 3자 서비스로 전달하거나 기타 다른 이유 등으로 API 응답에 사용될 수 있다.
 
 “Presenter” is the favored term at Crush, primarily because it aptly describes the function of the pattern: the data is presented for use in a response, regardless of what form the response comes in.
 
-
+"프리젠터"는 주로 패턴의 기능을 적절히 설명하기 때문에 [Crush]가 선호하는 용어다: 데이타는 어떤 형태의 응답이 오던 관계없이, 응답으로 이용될 수 있게 보여주게 된다.
 
 
 
@@ -59,13 +61,16 @@ This pattern can be used for an API response, for passing data into a third-part
 h2. Example
 
 For example, at the end of the year, a teacher prints out report cards for each student. 
+예를 들어, 연말에 선생님은 각 학생들의 성적표를 출력한다. 
 
 Among other information, the report card shows the student’s average grade, whether they are passing or not, and the phone number of the student.
-
+다른 정보 중에서, 성적표는 학생들의 평균 등급과 통과 여부 및 학생의 전화번호를 나타낸다.
 
 
 
 The script to generate the report cards finds each student and their associated assignments for the year, producing a “truthful” representation of the object like this:
+성적표를 생성하는 스크립트에서 각 학생들과 연관된 일 년 간의 과제에 대해 "사실적인" 표현을 생산하는 객체는 다음과 같다.
+
 
 <pre><code>
 
@@ -92,6 +97,7 @@ The script to generate the report cards finds each student and their associated 
 </code></pre>
 
 The markup for the report card PDF, in keeping with the dogma of “stupid” views, is ignorant of the formatting of the data:
+성적표 PDF에 대한 마크업은, 데이터의 서식을 무시하는 "멍청한" 뷰의 신조를 유지한다.
 
 <pre><code>
 <p class="average-grade">Average grade across all assignments: {{averageGrade}}</p>
