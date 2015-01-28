@@ -111,10 +111,10 @@ The markup for the report card PDF, in keeping with the dogma of “stupid” vi
 </code></pre>
 
 Presenting the student object for use in the view becomes very easy when we throw it into a View Object and in turn throw that View Object into the HTML. 
-학생 객체를 뷰 객체에 던지고 뷰 객체를 HTML에 차례로 던지는 것 학생 객체를 제공하여 뷰에서 사용하는 것은 매우 쉽다.
+학생 객체를 뷰 객체에 던지고 뷰 객체를 HTML에 차례로 던진다면, 학생 객체를 제공하여 뷰에서 사용하는 것은 매우 쉬워진다.
 
-
-Here’s an example of what the View Object could contain to dress our student model up for use in the HTML:
+Here’s an example of what the View Object could contain to dress (our student model) up for use in the HTML:
+다음 예에서는 뷰 객체가 HTML에서 이용하기 위해 학생 모델을 드레스 업하는 것을 포함할 수 있는지 보여준다:
 
 <pre><code>
 var _ = require('underscore');
@@ -178,7 +178,7 @@ module.exports = StudentGradeReportPresenter;
 </code></pre>
 
 And then all we need to do is present the student data and pass it into the view for rendering:
-
+그 다음 필요로 한 것은 학생 데이타를 제공하고, 렌더링을 위해 view에 전달하는 일이다.
 
 
 <pre><code>
@@ -192,8 +192,10 @@ new CurrentStudentsWithAssignmentsQuery().run()
 </code></pre>
 
 It should be noted here that there are great opportunities here to extract commonly used View Object methods, such as formatting a phone number. 
+주의해야 할 점은 휴대폰 번호를 포매팅 하는 것 처럼 일반적으로 사용되는 뷰 객체의 메소드를 추출할 좋은 기회가 있다는 것이다.
 
 You could pull these into a module of helpers that can be used in the View Object, or you could look at composition opportunities, breaking down your View Objects into more modular tools. 
+
 
 The opportunities for organization when using View Objects are open and flexible, and each engineer should look at her or his own style and application for best practices.
 
