@@ -111,6 +111,8 @@ The markup for the report card PDF, in keeping with the dogma of “stupid” vi
 </code></pre>
 
 Presenting the student object for use in the view becomes very easy when we throw it into a View Object and in turn throw that View Object into the HTML. 
+학생 객체를 뷰 객체에 던지고 뷰 객체를 HTML에 차례로 던지는 것 학생 객체를 제공하여 뷰에서 사용하는 것은 매우 쉽다.
+
 
 Here’s an example of what the View Object could contain to dress our student model up for use in the HTML:
 
