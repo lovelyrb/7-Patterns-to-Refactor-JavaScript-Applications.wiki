@@ -1,0 +1,121 @@
+h1. Policy Objects
+
+When a piece of business logic associated with a model becomes sufficiently complex or is not a part of the core model logic, it is a candidate for extraction into a Policy Object. These objects encapsulate operations that interpret models and exclusively return boolean values, describing whether the policy passes or doesn’t pass the object.
+
+
+
+For example, if a worker process sends an email to a group of users, a Policy Object can be used to determine which users should be emailed. A Policy Object would return true if the user has an email address, that email address has been verified, and they have not unsubscribed from correspondence.
+
+
+
+Helmkamp describes the potential overlap in concept between a Policy Object and a Query Object or a Service Object. He writes, "Policy Objects are similar to Service Objects, but I use the term ‘Service Object’ for write operations and ‘Policy Object’ for reads. They are also similar to Query Objects, but Query Objects focus on executing SQL to return a result set, whereas Policy Objects operate on domain models already loaded into memory."
+
+
+
+h2. Example
+
+Let’s imagine a collection of students that comprise the entire freshman student body. We want to filter out all students that are eligible to register for sports, which we define with these rules:
+
+
+
+Not suspended
+Not expelled
+Are passing all classes
+Eligibility for sports enrollment isn’t a core concept of the Student model and the logic is complex, so we can extract it into a Policy Object like this:
+
+
+
+<pre><code>
+var _ = require('underscore');
+var PassingStudentPolicy = require('./passingStudentPolicy');
+ 
+var EligibleForSportsEnrollmentPolicy = function( student ) {
+  this.student = student;
+};
+ 
+EligibleForSportsEnrollmentPolicy.prototype = _.extend( EligibleForSportsEnrollmentPolicy.prototype, {
+  
+  run: function() {
+    return this.isNotExpelled() && this.isNotSuspended() && this.isPassing();
+  },
+ 
+  isNotExpelled: function() {
+    return this.student.isExpelled !== true;
+  },
+ 
+  isNotSuspended: function() {
+    return this.student.isSuspended !== true;
+  },
+ 
+  isPassing: function() {
+    return new PassingStudentPolicy( this.student ).run();
+  }
+ 
+});
+ 
+module.exports = EligibleForSportsEnrollmentPolicy;
+
+</code></pre>
+
+
+
+
+You can also see the composition opportunities for Policy Objects in the #isPassing method, which uses another Policy Object to return whether or not the student is passing. Now policies that are part of our business logic are extracted from the model itself and put into unit-testable, easy to understand, and composable components.
+
+
+
+
+h2. Testing
+
+Unit testing a Policy Object couldn’t be simpler — one should build an object that should either pass or fail and ensure that the Policy Object returns the right boolean value.
+
+
+
+<pre><code>
+var expect = require('chai').expect;
+var EligibleForSportsEnrollmentPolicy = require('./eligibleForSportsEnrollmentPolicy');
+ 
+describe('EligibleForSportsEnrollmentPolicy', function(){
+  var student = {
+    firstName: 'John',
+    lastName: 'Smith'
+  };
+  var eligibility;
+ 
+  before(function(){
+    eligibility = new EligibleForSportsEnrollmentPolicy( student ).run();
+  });
+ 
+  it('returns true if the object passes the policy tests', function(){
+    expect( eligibility ).to.be.true;
+  });
+ 
+  it('returns false if the student is expelled', function(){
+    
+    before(function(){
+      var expelledStudent = _.clone(student)
+      expelledStudent.isExpelled = true;
+      eligibility = new EligibleForSportsEnrollmentPolicy( expelledStudent ).run();  
+    });
+ 
+    expect(eligibility).to.be.false;
+  });
+ 
+  it('returns false if the student is suspended', function(){
+    
+    before(function(){
+      var suspendedStudent = _.clone(student)
+      suspendedStudent.isSuspended = true;
+      eligibility = new EligibleForSportsEnrollmentPolicy( suspendedStudent ).run();  
+    });
+ 
+    expect(eligibility).to.be.false;
+  });
+ 
+});
+
+</code></pre>
+
+
+
+In the next and final post of this series, we’ll take a look at Decorators, which are great for composing complex and varying processes.
