@@ -192,21 +192,22 @@ new CurrentStudentsWithAssignmentsQuery().run()
 </code></pre>
 
 It should be noted here that there are great opportunities here to extract commonly used View Object methods, such as formatting a phone number. 
-휴대폰 번호를 포매팅 하는 것 처럼 일반적으로 사용되는 뷰 객체의 메소드를 추출할 좋은 기회가 있다는 것에 주목해야 한다.
+휴대폰 번호를 포매팅 하는 것처럼 일반적으로 사용되는 뷰 객체의 메소드를 추출할 좋은 기회가 있다는 것에 주목해야 한다.
 
 You could pull these into a module of helpers that can be used in the View Object, or you could look at composition opportunities, breaking down your View Objects into more modular tools. 
 이런 메소드를 뷰 객체에서 쓸 수 있는 모듈로 뽑거나, 구성의 기회로 볼 수 있거나, 뷰 객체에서 모듈식 도구로 쪼개야 한다.   
 
 The opportunities for organization when using View Objects are open and flexible, and each engineer should look at her or his own style and application for best practices.
-조직을 위한 기회는 뷰 객체를 빈번하고 유연하게 사용하고, 각 엔지니어가 최선의 방법으로 자신의 스타일과 어플리케이션을 살펴 볼때 ??? 
+뷰 객체를 빈번하고 유연하게 사용할 때, 그리고 각 엔지니어가 최선의 방법에 대해 자신의 스타일과 어플리케이션을 살펴볼 때 조직화를 위한 기회가 생긴다.
 
 
 h2. Testing
 
 Unit testing for these mutations is pleasantly straight-forward, since all you’re doing is passing in one object or array and expecting another.
+이러한 변화를 위한 단위 테스트는 당신이 하고 있는 모든 일이 하나의 객체 또는 배열을 전달하고 다른 기대를 하고 있는 이후에 쾌적하고 수월하다.
 
 Thusly, you can just test for the right properties and values after the data has been presented.
-
+따라서, 데이터가 전달된 후에 올바른 속성과 값인지 테스트 할 수 있다. 
 
 <pre><code>
 var expect = require('chai').expect;
@@ -273,3 +274,5 @@ describe('StudentGradeReportPresenter', function(){
 </code></pre>
 
 In the next post, we’ll take a look at Policy Objects, which provides a great tool for encapsulating business logic.
+
+다음 포스팅에선, 캡슐화 비지니스 로직을 제공해주는 좋은 도구인 정책(Policy) 객체에 대해 살펴볼 것이다.
