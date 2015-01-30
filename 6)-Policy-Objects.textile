@@ -1,20 +1,39 @@
 h1. Policy Objects
 
-When a piece of business logic associated with a model becomes sufficiently complex or is not a part of the core model logic, it is a candidate for extraction into a Policy Object. These objects encapsulate operations that interpret models and exclusively return boolean values, describing whether the policy passes or doesn’t pass the object.
+When a piece of business logic associated with a model becomes sufficiently complex or is not a part of the core model logic, it is a candidate for extraction into a Policy Object. 
+비즈니스 로직의 한 부분이 모델과 연관되어 있다면, 상당히 복잡하거나 모델 로직의 핵심이 아닌 경우, 정책(Policy)객체로 추출할 후보가 된다.
+
+These objects encapsulate operations that interpret models and exclusively return boolean values, describing whether the policy passes or doesn’t pass the object.
+이러한 객체는 모델을 해석하고, 오직 boolean 값들을 반환하고, 정책이 pass나 non-pass했는지에 대한 설명 등의 작업들을 캡슐화한다.
 
 
 
-For example, if a worker process sends an email to a group of users, a Policy Object can be used to determine which users should be emailed. A Policy Object would return true if the user has an email address, that email address has been verified, and they have not unsubscribed from correspondence.
 
 
 
-Helmkamp describes the potential overlap in concept between a Policy Object and a Query Object or a Service Object. He writes, "Policy Objects are similar to Service Objects, but I use the term ‘Service Object’ for write operations and ‘Policy Object’ for reads. They are also similar to Query Objects, but Query Objects focus on executing SQL to return a result set, whereas Policy Objects operate on domain models already loaded into memory."
+For example, if a worker process sends an email to a group of users, a Policy Object can be used to determine which users should be emailed. 
+예를 들어, 
+
+A Policy Object would return true if the user has an email address, that email address has been verified, and they have not unsubscribed from correspondence.
+
+
+
+
+
+
+Helmkamp describes the potential overlap in concept between a Policy Object and a Query Object or a Service Object. He writes, "Policy Objects are similar to Service Objects, but I use the term ‘Service Object’ for write operations and ‘Policy Object’ for reads. 
+
+They are also similar to Query Objects, but Query Objects focus on executing SQL to return a result set, whereas Policy Objects operate on domain models already loaded into memory."
 
 
 
 h2. Example
 
-Let’s imagine a collection of students that comprise the entire freshman student body. We want to filter out all students that are eligible to register for sports, which we define with these rules:
+Let’s imagine a collection of students that comprise the entire freshman student body. 
+
+We want to filter out all students that are eligible to register for sports, which we define with these rules:
+
+
 
 
 
@@ -22,6 +41,8 @@ Not suspended
 Not expelled
 Are passing all classes
 Eligibility for sports enrollment isn’t a core concept of the Student model and the logic is complex, so we can extract it into a Policy Object like this:
+
+
 
 
 
@@ -60,7 +81,12 @@ module.exports = EligibleForSportsEnrollmentPolicy;
 
 
 
-You can also see the composition opportunities for Policy Objects in the #isPassing method, which uses another Policy Object to return whether or not the student is passing. Now policies that are part of our business logic are extracted from the model itself and put into unit-testable, easy to understand, and composable components.
+
+You can also see the composition opportunities for Policy Objects in the #isPassing method, which uses another Policy Object to return whether or not the student is passing.
+
+Now policies that are part of our business logic are extracted from the model itself and put into unit-testable, easy to understand, and composable components.
+
+
 
 
 
@@ -68,6 +94,8 @@ You can also see the composition opportunities for Policy Objects in the #isPass
 h2. Testing
 
 Unit testing a Policy Object couldn’t be simpler — one should build an object that should either pass or fail and ensure that the Policy Object returns the right boolean value.
+
+
 
 
 
