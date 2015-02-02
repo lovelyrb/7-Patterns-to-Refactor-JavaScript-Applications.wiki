@@ -12,37 +12,46 @@ These objects encapsulate operations that interpret models and exclusively retur
 
 
 For example, if a worker process sends an email to a group of users, a Policy Object can be used to determine which users should be emailed. 
-예를 들어, 
+예를 들어, 작업자 프로세스가 사용자 그룹에게 이메일을 보낸다면, 어떤 사용자가 이메일을 받아야 하는지 결정하는데 정책(Policy) 객체를 사용할 수 있을 것이다.
 
 A Policy Object would return true if the user has an email address, that email address has been verified, and they have not unsubscribed from correspondence.
+정책(Policy) 객체는 유효하며, 수신 거부 하지 않은 사용자의 이메일 주소가 있다면 true 값을 반환할 것이다.
 
 
 
 
 
+Helmkamp describes the potential overlap in concept between a Policy Object and a Query Object or a Service Object.
+Helmkamp는 정책(Policy) 객체와 쿼리 객체나 서비스 객체 사이의 잠재적인 중복에 대해 설명했다.
 
-Helmkamp describes the potential overlap in concept between a Policy Object and a Query Object or a Service Object. He writes, "Policy Objects are similar to Service Objects, but I use the term ‘Service Object’ for write operations and ‘Policy Object’ for reads. 
+He writes, "Policy Objects are similar to Service Objects, but I use the term ‘Service Object’ for write operations and ‘Policy Object’ for reads. 
+그는 "정책(Policy) 객체는 서비스 객체와 유사하지만, 나는 '서비스 객체'를 작업을 적기 위해 사용하고, '정책(Policy) 객체'는 그것을 읽어 들이기 위해 사용한다"
 
 They are also similar to Query Objects, but Query Objects focus on executing SQL to return a result set, whereas Policy Objects operate on domain models already loaded into memory."
+"또한 쿼리 객체와도 유사하지만, 쿼리 객체는 SQL문을 실행하고 결과 집합을 반환하는데 초점을 둔 반면, 정책(Policy) 객체는 이미 메모리에 로드된 도메인 모델에서 동작한다."
+
 
 
 
 h2. Example
 
 Let’s imagine a collection of students that comprise the entire freshman student body. 
+신입생을 포함한 전체 학생들의 컬렉션을 상상해보자.
 
 We want to filter out all students that are eligible to register for sports, which we define with these rules:
-
-
+아래와 같은 규칙을 정의한 대로, 스포츠에 등록하기에 적격인 모든 학생들을 필터링 하길 원한다.
 
 
 
 Not suspended
+정학 당한 적이 없다.
 Not expelled
+퇴학 당한 적이 없다.
 Are passing all classes
+모든 클래스를 pass하였다.
+
 Eligibility for sports enrollment isn’t a core concept of the Student model and the logic is complex, so we can extract it into a Policy Object like this:
-
-
+스포츠에 등록을 위한 자격은 학생 모델의 핵심 개념이 아니고 로직은 복잡하다. 따라서 이러한 것들을 다음과 같이 정책(Policy) 객체에 추출할 수 있다. 
 
 
 
@@ -83,18 +92,17 @@ module.exports = EligibleForSportsEnrollmentPolicy;
 
 
 You can also see the composition opportunities for Policy Objects in the #isPassing method, which uses another Policy Object to return whether or not the student is passing.
+해당 학생이 pass하는지 아닌 지를 반환하는 또 다른 정책(Policy) 객체를 사용하는 #isPassing 메소드를 통해 정책(Policy) 객체로 구성할 수 있는 기회를 볼 수 있을 것이다. 
 
-Now policies that are part of our business logic are extracted from the model itself and put into unit-testable, easy to understand, and composable components.
-
-
-
+Now policies (that are part of our business logic) are extracted from the model itself and put into unit-testable, easy to understand, and composable components.
+이제 비즈니스 로직의 일부분인 정책들은 모델 자체에서 추출하여 테스트할 단위, 이해하기 쉽고, 합성 가능한 구성 요소로 배치되야 한다.
 
 
 
 h2. Testing
 
 Unit testing a Policy Object couldn’t be simpler — one should build an object that should either pass or fail and ensure that the Policy Object returns the right boolean value.
-
+정책(Policy) 객체의 단위 테스트는 그다지 단순하지 않다 - 하나의 객체를 만들어 정책 객체가 올바른 boolean 값을 반환하는 지 확인하여 테스트를 통과하거나 실패하는지 확인해야 한다.
 
 
 
@@ -147,3 +155,4 @@ describe('EligibleForSportsEnrollmentPolicy', function(){
 
 
 In the next and final post of this series, we’ll take a look at Decorators, which are great for composing complex and varying processes.
+다음은 이 시리즈의 마지막 포스트가 될, 프로세스의 복잡한 구성과 변화에 용이한 데코레이터에 대해 살펴볼 것이다.
