@@ -4,7 +4,7 @@ When a process has side effects that need to be executed only in certain situati
 프로세스에서 특정 상황에서만 실행되야하는 사이드 이펙트(부작용)가 있다면, 이 기능은 데코레이터를 사용하여 기존 작업에 레이어드 할 수 있다.
 
 A Decorator takes an object and wraps auxiliary functionality around it, letting you add on what you need when you need it and keeping the core procedure untouched.
-데코레이터는 객체를 가지고 주위의 보조 기능을 랩핑하고, 핵심 절차는 유지하면서 필요한 것을, 필요할 시점에 추가 시킨다.
+데코레이터는 객체를 가지고 주위의 보조 기능을 랩핑하고, 핵심 절차는 유지하면서도 필요한 것을 필요한 시점에 추가 시킨다.
 
 h2.  Example
 
