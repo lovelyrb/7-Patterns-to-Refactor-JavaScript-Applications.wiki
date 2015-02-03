@@ -1,23 +1,25 @@
 h1. Decorators
 
 When a process has side effects that need to be executed only in certain situations, this functionality can be layered onto an existing operation using Decorators. 
+프로세스에서 특정 상황에서만 실행되야하는 사이드 이펙트(부작용)가 있다면, 이 기능은 데코레이터를 사용하여 기존 작업에 레이어드 할 수 있다.
 
 A Decorator takes an object and wraps auxiliary functionality around it, letting you add on what you need when you need it and keeping the core procedure untouched.
-
+데코레이터는 객체를 가지고 주위의 보조 기능을 랩핑하고, 핵심 절차는 유지하면서 필요한 것을, 필요할 시점에 추가 시킨다.
 
 h2.  Example
 
-Let’s imagine a Service Object that generates report cards for each student in a class. 
+Let’s imagine a Service Object that generates report cards for each student in a class.
+학급의 각 학생들의 성적표를 만드는 서비스 객체를 상상해보자. 
 
 A teacher can generate these report cards at any point, but there are some situations where those report cards should be mailed to the students’ parent.
-
+선생님은 어떤 포인트에서나 성적표를 생성할 수 있지만, 특정 상황에서는 이 성적표를 학생의 부모님께 메일로 보내야 한다.
 
 
 
 
 
 One way to address this would be to have two separate Service Objects, GenerateReportCards and GenerateReportCardsAndEmailParent, but this creates duplication and is hard to maintain when there are many cases with many conditional steps.
-
+한 가지 방법은
 
 
 
@@ -230,4 +232,3 @@ What are some of your favorites of the patterns I’ve covered here?
 Are there others that I didn’t mention that you’ve used? 
 
 Also, if you like these patterns and want to join a team of engineers that are constantly pushing to write better, more stable, and more readable JavaScript applications, check out our open positions!
-
