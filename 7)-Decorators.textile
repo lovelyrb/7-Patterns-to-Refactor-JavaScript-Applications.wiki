@@ -1,0 +1,171 @@
+h1. Decorators
+
+When a process has side effects that need to be executed only in certain situations, this functionality can be layered onto an existing operation using Decorators. A Decorator takes an object and wraps auxiliary functionality around it, letting you add on what you need when you need it and keeping the core procedure untouched.
+
+h2.  Example
+
+Let’s imagine a Service Object that generates report cards for each student in a class. A teacher can generate these report cards at any point, but there are some situations where those report cards should be mailed to the students’ parent.
+
+One way to address this would be to have two separate Service Objects, GenerateReportCards and GenerateReportCardsAndEmailParent, but this creates duplication and is hard to maintain when there are many cases with many conditional steps.
+
+Another way would be to put together callbacks, such as:
+
+<pre><code>
+new GenerateReportCard( student ).run()
+  .then(function( student ) {
+    return new EmailReportCardToParent( student ).run();
+  });
+</code></pre>
+
+
+This isn’t bad, but it relies on the return value from the Service Object to be usable for the subsequent process. Additionally, the same process may need to happen in both procedures, such as generating the HTML for the report card.
+
+This problem calls for a Decorator, which targets a specific method and layers on top of it, allowing us to tap into an existing operation and add auxiliary functionality. So, for this example, our Service object looks like this:
+
+<pre><code>
+var _ = require('underscore');
+ 
+var GenerateReportCard = function( student ) {
+  this.student = student;
+};
+ 
+GenerateReportCard.prototype = _.extend( GenerateReportCard.prototype, {
+  
+  run: function() {
+    return _.compose(
+      this.saveReportCardAsPDF.bind(this),
+      this.generateReportCardHtml.bind(this),
+      this.getStudentGrade.bind(this)
+    )();
+  },
+ 
+  getStudentGrade: function() {
+    // determine grade
+    return grade;
+  },
+ 
+  generateReportCardHtml: function( grade ) {
+    // build html for report card
+    return html;
+  },
+ 
+  saveReportCardAsPDF: function( html ) {
+    // save PDF and get the url
+    return pdfUrl;
+  }
+ 
+});
+</code></pre>
+
+
+We could create a Decorator object that accepts an instance of the Service Object as its argument and returns that Service Object with the specified method wrapped with the added functionality.
+
+
+<pre><code>
+var EmailReportCardToParent = function( obj ) {
+  this.obj = obj;
+  this.decorate();
+  return obj;
+};
+ 
+EmailReportCardToParent.prototype = _.extend( EmailReportCardToParent.prototype, {
+ 
+  // specify the method that you want to decorate
+  methodToDecorate: 'saveReportCardAsPDF',
+ 
+  decorate: function() {
+    var self = this;
+ 
+    // store the original function for use in a closure
+    var originalFn = this.obj[ this.methodToDecorate ];
+    
+    // define the decorated function, which captures the originalFn in its closure
+    var decoratedFn = function( html ) {
+      // call the decorator method with the result of the originalFn as the argument
+      var res = originalFn( html );
+      self.sendPdfAsEmail( res );
+ 
+      return res;
+    };
+    
+    // override the method on the object with the new decoratedFn
+    this.obj[ this.methodToDecorate ] = decoratedFn;
+  },
+ 
+  sendPdfAsEmail: function() {
+    // send email to parent
+  }
+ 
+});
+ 
+// Example usage
+new EmailReportCardToParent(new GenerateReportCard()))).run();
+</code></pre>
+
+One key goal of the Decorator pattern is that the returned object is the same object as the input object, both in terms of identity and API, but with an altered property. So the following should be true if the object is decorated properly:
+
+
+<pre><code>
+var generateReportCardService = new GenerateReportCard();
+var decoratedService = new EmailReportCardToParent( generateReportCard );
+ 
+// returned object is exact same object
+decoratedService === generateReportCardService // true
+</code></pre>
+
+
+With this pattern in practice, we can layer on any number of Decorators that decorate any number of methods on the original Service Object for much win:
+
+
+<pre><code>
+new GenerateReportCard( new PrintReportCard( new GenerateReportCard(student))).run();
+</code></pre>
+
+
+
+Testing
+When testing a Decorator, it is wise to test that the method is both decorating the original object properly and that the auxiliary method or methods are performing the right actions. A reasonably comprehensive test suite for the EmailReportCardToParent Decorator above could look like this:
+
+
+<pre><code>
+var chai = require('chai')
+var expect = chai.expect;
+var sinon = require('sinon');
+chai.use(require('sinon-chai'));
+ 
+describe('EmailReportCardToParent', function(){
+  var generateReportCard;
+  var decorated;
+  
+  before(function(){
+    generateReportCard = new GenerateReportCard();
+    decorated = new EmailReportCardToParent( generateReportCard );
+  });
+ 
+  it('returns the original object', function(){
+    expect(decorated).to.be.generateReportCard;
+  });
+ 
+  it('calls the original method', function(){
+    var originalDecoratedFn = sinon.spy( generateReportCard, EmailReportCardToParent.prototype.methodToDecorate );
+    decorated.run();
+    expect(originalDecoratedFn).to.have.been.calledOnce;
+  });
+ 
+  it('calls the decorator method with the result of the original method', function(){
+    var decoratorMethodFn = sinon.spy( EmailReportCardToParent.prototype, 'sendPdfAsEmail' );
+    decorated.run();
+    expect(decoratorMethodFn).to.have.been.calledOnce;
+  });
+ 
+  describe('#sendPdfAsEmail', function(){
+    // any tests for the decorator method itself
+  });
+  
+});
+</code></pre>
+
+
+This concludes the series on 7 Patterns for Refactoring JavaScript Applications. I hope these concepts have provided you with a core understanding of ways in which you can refactor your own applications. Each pattern has different implementations, approaches, and degrees of attraction to each engineer. However, these concepts have been battle-tested and proven successful in our applications at Crush & Lovely, and we are always trying to think of new and better objects to refactor our applications with.
+
+What are some of your favorites of the patterns I’ve covered here? Are there others that I didn’t mention that you’ve used? Also, if you like these patterns and want to join a team of engineers that are constantly pushing to write better, more stable, and more readable JavaScript applications, check out our open positions!
