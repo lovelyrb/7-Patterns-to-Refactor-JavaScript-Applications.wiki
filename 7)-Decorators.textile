@@ -2,11 +2,20 @@ h1. Decorators
 
 When a process has side effects that need to be executed only in certain situations, this functionality can be layered onto an existing operation using Decorators. A Decorator takes an object and wraps auxiliary functionality around it, letting you add on what you need when you need it and keeping the core procedure untouched.
 
+
 h2.  Example
 
 Let’s imagine a Service Object that generates report cards for each student in a class. A teacher can generate these report cards at any point, but there are some situations where those report cards should be mailed to the students’ parent.
 
+
+
+
+
 One way to address this would be to have two separate Service Objects, GenerateReportCards and GenerateReportCardsAndEmailParent, but this creates duplication and is hard to maintain when there are many cases with many conditional steps.
+
+
+
+
 
 Another way would be to put together callbacks, such as:
 
@@ -20,7 +29,15 @@ new GenerateReportCard( student ).run()
 
 This isn’t bad, but it relies on the return value from the Service Object to be usable for the subsequent process. Additionally, the same process may need to happen in both procedures, such as generating the HTML for the report card.
 
+
+
+
+
 This problem calls for a Decorator, which targets a specific method and layers on top of it, allowing us to tap into an existing operation and add auxiliary functionality. So, for this example, our Service object looks like this:
+
+
+
+
 
 <pre><code>
 var _ = require('underscore');
@@ -59,6 +76,8 @@ GenerateReportCard.prototype = _.extend( GenerateReportCard.prototype, {
 
 
 We could create a Decorator object that accepts an instance of the Service Object as its argument and returns that Service Object with the specified method wrapped with the added functionality.
+
+
 
 
 <pre><code>
@@ -102,7 +121,9 @@ EmailReportCardToParent.prototype = _.extend( EmailReportCardToParent.prototype,
 new EmailReportCardToParent(new GenerateReportCard()))).run();
 </code></pre>
 
+
 One key goal of the Decorator pattern is that the returned object is the same object as the input object, both in terms of identity and API, but with an altered property. So the following should be true if the object is decorated properly:
+
 
 
 <pre><code>
@@ -117,14 +138,20 @@ decoratedService === generateReportCardService // true
 With this pattern in practice, we can layer on any number of Decorators that decorate any number of methods on the original Service Object for much win:
 
 
+
+
+
 <pre><code>
 new GenerateReportCard( new PrintReportCard( new GenerateReportCard(student))).run();
 </code></pre>
 
 
 
-Testing
+h2. Testing
+
 When testing a Decorator, it is wise to test that the method is both decorating the original object properly and that the auxiliary method or methods are performing the right actions. A reasonably comprehensive test suite for the EmailReportCardToParent Decorator above could look like this:
+
+
 
 
 <pre><code>
@@ -167,5 +194,9 @@ describe('EmailReportCardToParent', function(){
 
 
 This concludes the series on 7 Patterns for Refactoring JavaScript Applications. I hope these concepts have provided you with a core understanding of ways in which you can refactor your own applications. Each pattern has different implementations, approaches, and degrees of attraction to each engineer. However, these concepts have been battle-tested and proven successful in our applications at Crush & Lovely, and we are always trying to think of new and better objects to refactor our applications with.
+
+
+
+
 
 What are some of your favorites of the patterns I’ve covered here? Are there others that I didn’t mention that you’ve used? Also, if you like these patterns and want to join a team of engineers that are constantly pushing to write better, more stable, and more readable JavaScript applications, check out our open positions!
