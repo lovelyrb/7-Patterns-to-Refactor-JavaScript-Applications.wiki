@@ -12,19 +12,20 @@ Let’s imagine a Service Object that generates report cards for each student in
 학급의 각 학생들의 성적표를 만드는 서비스 객체를 상상해보자. 
 
 A teacher can generate these report cards at any point, but there are some situations where those report cards should be mailed to the students’ parent.
-선생님은 어떤 포인트에서나 성적표를 생성할 수 있지만, 특정 상황에서는 이 성적표를 학생의 부모님께 메일로 보내야 한다.
+선생님은 언제라도 성적표를 생성할 수 있지만, 특정 상황에서는 성적표를 학생의 부모님께 메일로 전송해야 한다.
 
 
 
 
 
 One way to address this would be to have two separate Service Objects, GenerateReportCards and GenerateReportCardsAndEmailParent, but this creates duplication and is hard to maintain when there are many cases with many conditional steps.
-한 가지 방법은
+이 문제를 해결하는 한 가지 방법은 GenerateReportCards와 GenerateReportCardsAndEmailParent, 두 개의 각기 다른 서비스 객체를 두는 것이지만 이는 중복을 만들어내고, 조건부 단계들이 많은 경우에 유지하기가 어렵다.
+
 
 
 
 Another way would be to put together callbacks, such as:
-
+또 다른 방법은 다음과 같이 콜백으로 함께 모아두는 것이다.
 
 <pre><code>
 new GenerateReportCard( student ).run()
@@ -35,22 +36,21 @@ new GenerateReportCard( student ).run()
 
 
 This isn’t bad, but it relies on the return value from the Service Object to be usable for the subsequent process.
+이 방법이 나쁘지 않지만, 그 이후의 프로세스에 사용할 수 있는 서비스 객체의 반환 값에 의존한다.
 
 Additionally, the same process may need to happen in both procedures, such as generating the HTML for the report card.
-
-
+덧붙여, 성적표에 대한 HTML 생성과 같은 동일한 프로세스가 두 절차에서 발생해야 할 수도 있다.
 
 
 
 
 
 This problem calls for a Decorator, which targets a specific method and layers on top of it, allowing us to tap into an existing operation and add auxiliary functionality. 
+이러한 문제는 데코레이터를 필요로 한다. 특정한 메소드를 타겟으로 레이어를 그 위에 두고, 기존의 동작을 활용하고 보조 기능을 추가하는 것을 허용한다.
 
 So, for this example, our Service object looks like this:
-
-
-
-
+따라서, 이번 예에서 우리의 서비스 객체는 다음과 같다.
+ 
 
 <pre><code>
 var _ = require('underscore');
