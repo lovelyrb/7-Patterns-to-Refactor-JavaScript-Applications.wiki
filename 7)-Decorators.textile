@@ -12,7 +12,7 @@ Let’s imagine a Service Object that generates report cards for each student in
 학급의 각 학생들의 성적표를 만드는 서비스 객체를 상상해보자. 
 
 A teacher can generate these report cards at any point, but there are some situations where those report cards should be mailed to the students’ parent.
-선생님은 언제라도 성적표를 생성할 수 있지만, 특정 상황에서는 성적표를 학생의 부모님께 메일로 전송해야 한다.
+선생님은 언제라도 성적표를 생성할 수 있지만, 특정 상황에서는 학생의 부모님께 성적표를 메일로 전송해야 한다.
 
 
 
@@ -89,7 +89,7 @@ GenerateReportCard.prototype = _.extend( GenerateReportCard.prototype, {
 
 
 We could create a Decorator object that accepts an instance of the Service Object as its argument and returns that Service Object with the specified method wrapped with the added functionality.
-서비스 객체인 인스턴스를 허용하는 데코레이터 객체를 생성 할 수 있다. 
+인수로서 서비스 객체의 인스턴스를 허용하고 추가 기능을 감싸 지정된 방법으로 그 서비스 객체를 반환하는 데코레이터 객체를 생성 할 수 있다. 
 
 
 
