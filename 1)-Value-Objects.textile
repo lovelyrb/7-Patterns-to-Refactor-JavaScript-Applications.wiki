@@ -188,3 +188,111 @@ Grade.equal( myFirstGrade, mySecondGrade ) // => true
 Both the object-oriented approach and the functional approach are valid, it just depends on your particular style.
 
 객체 지향적 접근과 함수형 접근 모두 유효하고, 단지 당신의 방식에 따라 달라질 뿐이다.
+
+
+h3. Testing
+
+Because this pattern centralizes logic into a single object, testing becomes much easier and quicker, and allows a small suite of tests to cover a lot of application logic. Consider the following tests:
+하나의 객체에 로직을 집중시키기 때문에, 테스트는 더 쉽고 빠르게 할 수 있고, 많은 어플리케이션 로직을 커버하기 위한 데스트 세트는 더 작을 수 있다. 다음 테스트를 살펴보자:
+
+<pre><code>
+var Grade = require('./grade');
+var grade1;
+var grade2;
+ 
+describe('Grade', function() {
+ 
+  describe('#isPassing', function() {
+ 
+    it('returns true if grade is passing', function() {
+      grade1 = new Grade(0.8);
+      expect(grade1.isPassing()).to.be.true;
+    });
+ 
+    it('returns false if grade is not passing', function() {
+      grade1 = new Grade(0.58);
+      expect(grade1.isPassing()).to.be.false;
+    })
+ 
+  });
+ 
+  describe('#letterGrade', function() {
+ 
+    it('returns correct letter for percentage', function() {
+      grade1 = new Grade(0.8);
+      expect(grade1.letterGrade()).to.equal('B');
+    });
+ 
+    it('returns A for 100 percent', function() {
+      grade1 = new Grade(1);
+      expect(grade1.letterGrade()).to.equal('A');
+    });
+ 
+    it('returns F for 0 percent', function() {
+      grade1 = new Grade(0);
+      expect(grade1.letterGrade()).to.equal('F');
+    });
+ 
+    it('returns F for anything lower than 0.6', function() {
+      grade1 = new Grade(0.4);
+      expect(grade1.letterGrade()).to.equal('F');
+    });
+ 
+  });
+ 
+  describe('#passingGradeLetters', function() {
+ 
+    it('returns all passing letters', function() {
+      grade1 = new Grade(0.8);
+      expect(grade1.passingGradeLetters()).to.have.members(['A', 'B', 'C', 'D']);
+    });
+ 
+  });
+ 
+  describe('#isImprovementFrom', function() {
+ 
+    it('returns true if grade is better than comparison grade', function() {
+      grade1 = new Grade(0.8);
+      grade2 = new Grade(0.7);
+      expect(grade1.isImprovementFrom( grade2 )).to.be.true;
+    });
+ 
+    it('returns false if grades are equal', function() {
+      grade1 = new Grade(0.7);
+      grade2 = new Grade(0.7);
+      expect(grade1.isImprovementFrom( grade2 )).to.be.false;
+    });
+ 
+  });
+ 
+  describe('#isBetterThan', function(){
+ 
+    it('returns true if grade is better than comparison grade', function() {
+      grade1 = new Grade(0.8);
+      grade2 = new Grade(0.7);
+      expect(grade1.isImprovementFrom( grade2 )).to.be.true;
+    });
+ 
+    it('returns false if grades are equal', function() {
+      grade1 = new Grade(0.7);
+      grade2 = new Grade(0.7);
+      expect(grade1.isImprovementFrom( grade2 )).to.be.false;
+    });
+ 
+  });
+ 
+});
+</code></pre>
+One benefit of testing a value object like this is that the setup for testing couldn’t be easier. 
+이처럼 값 객체를 테스트하는 이점은 테스트를 위한 설정이 쉽지 않다는 것이다.
+
+Testing multiple permutations is quick and efficient, allowing you to avoid building fake models or writing complex logic. 
+여러 순열을 테스트하는 것은 당신이 가짜 모델을 만들거나, 복잡한 로직을 작성하지 않도록 신속하고 효율적이다.
+
+Additionally, the logic is isolated from the any model tests, so the test suites are smaller and more focused.
+또한, 로직은 모델의 테스트와 분리되고, 따라서 테스트 세트는 
+
+
+
+
+In the next post, we’ll take a look at Service Objects, which are great tools for isolating procedural code.
