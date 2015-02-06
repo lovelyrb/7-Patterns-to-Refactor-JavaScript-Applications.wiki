@@ -223,15 +223,6 @@ Each pattern has different implementations, approaches, and degrees of attractio
 각 패턴은 각각의 엔지니어마다 구현 방식, 접근 방식과 매력의 정도가 다를 것이다. 
 
 However, these concepts have been battle-tested and proven successful in our applications at Crush & Lovely, and we are always trying to think of new and better objects to refactor our applications with.
-그러나, 이러한 개념들은 배틀 테스트를 거치고 'Crush & Lovely'의 어플리케이션에서 성공적으로 입증되었고, 우리는 항상 생각하고 
+그러나, 이러한 개념들은 배틀 테스트를 거치고 'Crush & Lovely'의 어플리케이션에서 성공적으로 입증되었고, 우리는 어플리케이션을 새롭고 더 나은 객체로 리팩토링하려고 항상 생각한다. 
 
 
-
-
-
-
-What are some of your favorites of the patterns I’ve covered here? 
-
-Are there others that I didn’t mention that you’ve used? 
-
-Also, if you like these patterns and want to join a team of engineers that are constantly pushing to write better, more stable, and more readable JavaScript applications, check out our open positions!
